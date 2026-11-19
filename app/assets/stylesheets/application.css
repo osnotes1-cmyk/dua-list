@@ -80,6 +80,7 @@ main { padding: 28px 0 88px; }
 .nav a:hover, .nav .link-button:hover { opacity: 1; color: var(--cream); }
 .nav a.btn { opacity: 1; }
 @media (max-width: 480px) { .site-header:has(.nav-full) .brand-name { display: none; } }
+@media (max-width: 380px) { .brand-name { display: none; } }
 @media (max-width: 420px) { .nav { gap: .7rem; font-size: .88rem; } .brand { font-size: 1rem; } .nav a.btn { padding: 8px 11px; } }
 
 /* ---------- Flash & errors ---------- */

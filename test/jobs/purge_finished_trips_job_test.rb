@@ -29,4 +29,3 @@ class PurgeFinishedTripsJobTest < ActiveJob::TestCase
     assert_equal 1, DuaRequest.connection.select_value("PRAGMA secure_delete")
   end
 end
-

@@ -27,5 +27,9 @@ services:
         sync: false          # Gmail app password — entered in the Render dashboard
       - key: MAIL_FROM
         value: Tawaf Duas <ossyed21@gmail.com>
+      - key: MAIL_REPLY_TO
+        value: Tawaf Duas <tawafduas@proton.me>
+      - key: CONTACT_TO
+        value: tawafduas@proton.me     # contact form messages go here
       - key: MAIL_BCC
         value: ossyed21+tawafduas@gmail.com   # archive copy, filtered into a Gmail label

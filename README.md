@@ -36,6 +36,8 @@ In development, emails aren't sent; they're printed in the server log.
 |---|---|
 | `APP_HOST` | Your domain, e.g. `yourdomain.com` (used in email links) |
 | `MAIL_BCC` | Optional: an address that gets a copy of every email sent (for your records) |
+| `MAIL_REPLY_TO` | Where replies to the site's emails go |
+| `CONTACT_TO` | Where contact-form messages are delivered |
 | `MAIL_FROM` | e.g. `Tawaf Duas <duas@yourdomain.com>` |
 | `SMTP_ADDRESS`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | Any SMTP provider (Resend, Postmark, SendGrid, Gmail) |
 | `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_WHATSAPP_FROM` | Optional. When all three are set, the WhatsApp number field appears on the share page and submitters get a WhatsApp message when their dua is made. |

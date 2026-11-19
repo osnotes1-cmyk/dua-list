@@ -240,8 +240,14 @@ details.optional summary { cursor: pointer; font-weight: 600; font-size: .93rem;
 
 /* ---------- Footer, About, Journal ---------- */
 .site-footer { border-top: 2px solid rgba(34, 55, 43, .2); padding: 22px 0 36px; font-size: .9rem; }
-.site-footer .container { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted); }
-.site-footer .star { width: 14px; height: 14px; }
+.site-footer .container { text-align: center; color: var(--muted); }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-bottom: 10px; }
+.copyright { font-size: .8rem; margin: 0; text-wrap: balance; }
+.site-footer .star { width: 12px; height: 12px; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.legal h2 { font-size: 1.1rem; margin-top: 1.6em; }
+.legal ul { padding-left: 20px; }
+.legal li { margin-bottom: 6px; }
 body.tawaf-body .site-footer { display: none; }
 .about h1 { margin-top: 8px; }
 .about-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }

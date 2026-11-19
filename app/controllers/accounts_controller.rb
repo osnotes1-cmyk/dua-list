@@ -3,6 +3,14 @@ class AccountsController < ApplicationController
     @user = Current.user
   end
 
+  # Permanently deletes the account and everything in it: lists, duas, notes, journal.
+  def destroy
+    user = Current.user
+    terminate_session
+    user.destroy
+    redirect_to root_path, notice: "Your account and everything in it have been deleted."
+  end
+
   def update
     @user = Current.user
     if @user.update(params.expect(user: %i[name phone]))

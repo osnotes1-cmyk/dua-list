@@ -2,6 +2,7 @@ require "test_helper"
 
 class PilgrimFlowTest < ActionDispatch::IntegrationTest
   include ActiveJob::TestHelper
+  include ActionMailer::TestHelper
 
   test "sign up, create a list, collect a dua, mark it made" do
     post registration_path, params: { user: { name: "Yusuf Ali", email_address: "yusuf@example.com", password: "supersecret" } }
@@ -255,5 +256,44 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     assert_select ".card", /duas have been deleted/
     get share_path(list.slug)
     assert_select ".card", /closed/
+  end
+
+  test "legal pages and footer notice" do
+    get terms_path
+    assert_select "h1", "Terms of Use"
+    assert_select "li", /imitates the look, name, or features/
+    get privacy_path
+    assert_select "h1", "Privacy Policy"
+    assert_select ".copyright", /© #{Date.current.year} Osama Syed/
+    get share_path(dua_lists(:umrah).slug)
+    assert_select ".hint a[href=?]", terms_path
+  end
+
+  test "contact form emails the owner without publishing an address" do
+    get new_contact_path
+    assert_response :success
+    assert_enqueued_emails 1 do
+      post contact_path, params: { contact: { name: "Aisha", email: "aisha@example.com", topic: "General question", message: "Salaam!" } }
+    end
+    assert_redirected_to about_path
+  end
+
+  test "contact form rejects missing email and quietly drops bots" do
+    post contact_path, params: { contact: { email: "nope", message: "" } }
+    assert_response :unprocessable_entity
+    assert_no_enqueued_emails do
+      post contact_path, params: { contact: { email: "bot@example.com", message: "buy", website: "spam.example" } }
+    end
+  end
+
+  test "a user can delete their account and everything in it" do
+    sign_in users(:osama)
+    list_ids = users(:osama).dua_lists.ids
+    delete account_path
+    assert_redirected_to root_path
+    assert_not User.exists?(users(:osama).id)
+    assert_equal 0, DuaList.where(id: list_ids).count
+    assert_equal 0, DuaRequest.where(dua_list_id: list_ids).count
+    assert_equal 0, JournalEntry.where(user_id: users(:osama).id).count
   end
 end

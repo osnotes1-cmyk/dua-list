@@ -1,5 +1,7 @@
 # Tawaf Duas
 
+> © 2026 Osama Syed. All rights reserved. Proprietary — see [LICENSE](LICENSE). Not open source.
+
 Collect dua requests from family and friends before Hajj or Umrah, and let them know when you've made theirs. A replacement for the yearly Google Form.
 
 ## What it does

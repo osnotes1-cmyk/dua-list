@@ -17,3 +17,11 @@
 <div class="center">
   <%= button_to "Sign out", session_path, method: :delete, class: "btn btn-light" %>
 </div>
+
+<div class="divider"><%= render "shared/star" %></div>
+<div class="card flat">
+  <h2>Delete your account</h2>
+  <p class="small muted">Permanently deletes your account and everything in it: your lists, every dua and note people sent you, and your journal. This can't be undone.</p>
+  <%= button_to "Delete my account", account_path, method: :delete, class: "btn btn-danger btn-small",
+        form: { data: { turbo_confirm: "Delete your account, lists, duas, notes and journal for good? This can't be undone." } } %>
+</div>

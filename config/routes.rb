@@ -2,9 +2,12 @@ Rails.application.routes.draw do
   # Accounts
   resource :session, only: %i[new create destroy]
   resource :registration, only: %i[new create]
-  resource :account, only: %i[edit update]
+  resource :account, only: %i[edit update destroy]
   get "find" => "finds#show", as: :find
   get "about" => "pages#about", as: :about
+  get "terms" => "pages#terms", as: :terms
+  get "privacy" => "pages#privacy", as: :privacy
+  resource :contact, only: %i[new create]
   resources :journal_entries, path: "journal", except: %i[show new]
   resources :passwords, param: :token, only: %i[new create edit update]
 

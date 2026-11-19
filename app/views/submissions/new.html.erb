@@ -69,6 +69,7 @@
         <p class="hint">Only used to tell you your dua was made. Never shown to anyone.</p>
       </details>
 
+      <p class="hint">By sending, you agree to the <%= link_to "Terms", terms_path %> and <%= link_to "Privacy Policy", privacy_path %>.</p>
       <%= f.submit "Send my dua", class: "btn btn-block" %>
     <% end %>
   </div>
@@ -89,6 +90,7 @@
       <div class="field">
         <label class="check"><%= f.check_box :anonymous %> <span>Keep my name private<br><span class="hint">Your note will show as "Anonymous".</span></span></label>
       </div>
+      <p class="hint">By sending, you agree to the <%= link_to "Terms", terms_path %> and <%= link_to "Privacy Policy", privacy_path %>.</p>
       <%= f.submit "Send my note", class: "btn btn-block" %>
     <% end %>
   </div>

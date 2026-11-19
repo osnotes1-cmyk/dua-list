@@ -6,6 +6,9 @@
 #
 default: &default
   adapter: sqlite3
+  pragmas:
+    # Overwrite deleted rows with zeros, so deleted duas do not linger in the file
+    secure_delete: true
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   timeout: 5000
 

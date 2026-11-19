@@ -31,7 +31,15 @@ class DuaRequest < ApplicationRecord
   def complete!(by: nil)
     return if completed?
     update!(status: :completed, completed_at: Time.current, completed_by: by)
-    DuaMailer.completed(self).deliver_later if submitter_email.present?
+    if submitter_email.present?
+      DuaMailer.completed(self).deliver_later
+      if ENV["MAIL_BCC"].present?
+        DuaMailer.archive_notice(
+          list_title: dua_list.title, recipient_label: display_name,
+          made_by: (by || dua_list.user).first_name, made_at: Time.current.in_time_zone("America/Chicago").strftime("%b %-d, %Y %-l:%M %p")
+        ).deliver_later
+      end
+    end
     WhatsappNotifyJob.perform_later(self) if submitter_phone.present? && WhatsappNotifier.configured?
   end
 

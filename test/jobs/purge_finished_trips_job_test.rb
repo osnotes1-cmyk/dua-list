@@ -24,4 +24,9 @@ class PurgeFinishedTripsJobTest < ActiveJob::TestCase
     assert list.dua_requests.any?
     assert_not list.reload.duas_purged?
   end
+
+  test "the database overwrites deleted data instead of leaving it in the file" do
+    assert_equal 1, DuaRequest.connection.select_value("PRAGMA secure_delete")
+  end
 end
+

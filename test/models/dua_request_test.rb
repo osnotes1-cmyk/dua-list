@@ -61,4 +61,18 @@ class DuaRequestTest < ActiveSupport::TestCase
   test "normalizes phone numbers" do
     assert_equal "+13125550100", new_request(submitter_phone: "+1 (312) 555-0100").submitter_phone
   end
+
+  test "archive copy, when configured, never contains the dua text" do
+    ENV["MAIL_BCC"] = "archive@example.com"
+    req = dua_requests(:health)
+    assert_enqueued_emails 2 do
+      req.complete!(by: users(:osama))
+    end
+    mail = DuaMailer.archive_notice(list_title: "Umrah", recipient_label: "Aunty Rubina", made_by: "Osama", made_at: "now")
+    assert_equal [ "archive@example.com" ], mail.to
+    assert_no_match(/good health/, mail.body.to_s)
+    assert_nil DuaMailer.completed(req).bcc
+  ensure
+    ENV.delete("MAIL_BCC")
+  end
 end

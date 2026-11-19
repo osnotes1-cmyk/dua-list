@@ -321,4 +321,3 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     assert_select "meta[property='og:title'][content='Tawaf Duas']"
   end
 end
-

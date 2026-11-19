@@ -312,4 +312,13 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     get share_path(dua_lists(:umrah).slug)
     assert_select "meta[property='og:title'][content='Share a dua with Osama']", 1
   end
+
+  test "the /welcome address always shows the home page, even when signed in" do
+    sign_in users(:osama)
+    get welcome_path
+    assert_response :success
+    assert_select "h1", "Carry their duas with you."
+    assert_select "meta[property='og:title'][content='Tawaf Duas']"
+  end
 end
+

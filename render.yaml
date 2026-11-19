@@ -1,7 +1,7 @@
 # Render Blueprint: one web service with a persistent disk for the SQLite databases.
 services:
   - type: web
-    name: dua-list
+    name: tawaf-duas
     runtime: docker
     plan: starter            # $7/mo — always on, allows sending email
     region: ohio
@@ -26,4 +26,4 @@ services:
       - key: SMTP_PASSWORD
         sync: false          # Gmail app password — entered in the Render dashboard
       - key: MAIL_FROM
-        sync: false          # e.g. Dua List <you@gmail.com>
+        sync: false          # e.g. Tawaf Duas <you@gmail.com>

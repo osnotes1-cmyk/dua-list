@@ -1,5 +1,5 @@
 <p>Assalamu alaikum<%= " #{@dua_request.submitter_name}" unless @dua_request.anonymous? || @dua_request.submitter_name.blank? %>,</p>
 <p><strong><%= @pilgrim.name %></strong> just made the dua you shared with them for their <%= @dua_list.trip_label %>.</p>
-<blockquote style="border-left:3px solid #b8913f;margin:16px 0;padding:8px 14px;color:#444;white-space:pre-wrap" dir="auto"><%= @dua_request.body %></blockquote>
+<blockquote style="border-left:3px solid #4f7f66;margin:16px 0;padding:8px 14px;color:#444;white-space:pre-wrap" dir="auto"><%= @dua_request.body %></blockquote>
 <p>May Allah accept it and grant you what's best. Ameen.</p>
-<p style="color:#888;font-size:13px">Sent by Dua List. You're getting this because you asked to be notified when your dua was made.</p>
+<p style="color:#888;font-size:13px">Sent by Tawaf Duas. You're getting this because you asked to be notified when your dua was made.</p>

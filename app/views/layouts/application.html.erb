@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title><%= content_for(:title) || "Dua List" %></title>
+    <title><%= content_for(:title) || "Tawaf Duas" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#144334">
+    <meta name="theme-color" content="#4f7f66">
     <meta name="description" content="Collect dua requests from family and friends before Hajj or Umrah — and let them know when you've made them.">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -22,7 +22,7 @@
     <header class="site-header">
       <div class="container">
         <%= link_to root_path, class: "brand" do %>
-          <span class="brand-mark">☾</span> Dua List
+          <span class="brand-mark">☾</span> Tawaf Duas
         <% end %>
         <nav class="nav">
           <% if authenticated? %>

@@ -1,10 +1,7 @@
 class DuaList < ApplicationRecord
   TRIP_TYPES = {
-    "umrah"    => "Umrah",
-    "hajj"     => "Hajj",
-    "ramadan"  => "Ramadan",
-    "travel"   => "Travel",
-    "other"    => "Other"
+    "umrah" => "Umrah",
+    "hajj"  => "Hajj"
   }.freeze
 
   belongs_to :user

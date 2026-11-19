@@ -9,8 +9,8 @@ umrah:
 
 closed:
   user: osama
-  title: Last Ramadan
-  trip_type: ramadan
-  slug: last-ramadan-zz99y
+  title: Last Hajj
+  trip_type: hajj
+  slug: last-hajj-zz99y
   max_per_person: 3
   closes_at: <%= 1.day.ago.to_fs(:db) %>

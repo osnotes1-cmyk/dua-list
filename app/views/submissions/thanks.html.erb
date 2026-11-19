@@ -4,7 +4,7 @@
 <div class="card center" style="padding:40px 24px">
   <div style="font-size:3rem">🤲</div>
   <h1>JazakAllah khair</h1>
-  <p><%= @pilgrim.first_name %> has your dua<%= " and will make it during their #{@dua_list.trip_label}" if @dua_list.trip_type.in?(%w[umrah hajj]) %>, insha'Allah.</p>
+  <p><%= @pilgrim.first_name %> has your dua<%= " and will make it during their #{@dua_list.trip_label}" %>, insha'Allah.</p>
   <% if params[:emailed] == "true" %>
     <p class="muted small">We'll email you when it's been made.</p>
   <% end %>
@@ -12,4 +12,4 @@
     <%= link_to "Send another dua", share_path(@dua_list.slug), class: "btn btn-light" %>
   </div>
 </div>
-<p class="center small muted">Going for Hajj or Umrah? <%= link_to "Make your own list", new_registration_path %>.</p>
+<p class="center small muted">Going for Hajj or Umrah yourself? <%= link_to "Make your own list", new_registration_path %>.</p>

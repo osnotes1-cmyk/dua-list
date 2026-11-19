@@ -44,7 +44,6 @@
         <%= f.text_area :body, required: true, dir: "auto", placeholder: "O Allah, grant my family good health and…",
               data: { word_count_target: "input", action: "input->word-count#update" } %>
         <div class="word-count" data-word-count-target="output">0 / <%= DuaRequest::MAX_WORDS %> words</div>
-        <div class="hint">Any language is fine, including Arabic.</div>
       </div>
 
       <div class="field">

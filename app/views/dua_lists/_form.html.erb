@@ -4,16 +4,21 @@
     <%= f.label :title, "List name" %>
     <%= f.text_field :title, required: true, autofocus: dua_list.new_record?, placeholder: "e.g. Umrah with Mom, December 2026", maxlength: 80 %>
   </div>
+  <div class="field">
+    <%= f.label :trip_type, "Trip" %>
+    <%= f.select :trip_type, DuaList::TRIP_TYPES.map { |k, v| [v, k] } %>
+  </div>
   <div class="grid-2">
     <div class="field">
-      <%= f.label :trip_type, "Trip" %>
-      <%= f.select :trip_type, DuaList::TRIP_TYPES.map { |k, v| [v, k] } %>
+      <%= f.label :trip_date, "Leaving on" %>
+      <%= f.date_field :trip_date, required: true %>
     </div>
     <div class="field">
-      <%= f.label :trip_date, "Trip date" %>
-      <%= f.date_field :trip_date %>
+      <%= f.label :return_date, "Coming back on" %>
+      <%= f.date_field :return_date, required: true %>
     </div>
   </div>
+  <p class="hint" style="margin-top:-8px">The day after you come back, every dua on this list is permanently deleted. Notes people leave you are kept.</p>
   <div class="field">
     <%= f.label :message, "Note to family & friends (optional)" %>
     <%= f.text_area :message, rows: 3, maxlength: 500, placeholder: "I'll make every dua I receive, insha'Allah. Please keep me in yours too.", style: "min-height:90px" %>

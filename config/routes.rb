@@ -4,6 +4,8 @@ Rails.application.routes.draw do
   resource :registration, only: %i[new create]
   resource :account, only: %i[edit update]
   get "find" => "finds#show", as: :find
+  get "about" => "pages#about", as: :about
+  resources :journal_entries, path: "journal", except: %i[show new]
   resources :passwords, param: :token, only: %i[new create edit update]
 
   # Pilgrim's own lists (signed in)

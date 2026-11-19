@@ -1,0 +1,33 @@
+<% content_for :title, "About Tawaf Duas" %>
+
+<section class="about">
+  <div class="center">
+    <%= render "shared/star", css: "star-lg" %>
+    <h1>About Tawaf Duas</h1>
+  </div>
+
+  <div class="card card-accent">
+    <h2>Why this exists</h2>
+    <%# ✏️ OSAMA: replace this paragraph with your own words about why you made this. %>
+    <p class="mb-0">Every year, when someone is going for Hajj or Umrah, a Google Form link gets passed around so family and friends can send the duas they'd like made for them. Tawaf Duas was made to do that one thing well: a simple, private place to collect those duas, carry them on the trip, and let people know when theirs was made.</p>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <ul class="about-list">
+      <li><%= render "shared/star" %><span><strong>No Google Forms needed.</strong> The pilgrim makes a list and shares one link, usually on WhatsApp.</span></li>
+      <li><%= render "shared/star" %><span><strong>Send a dua, a note, or both.</strong> A dua is something you'd like made for you. A note is anything else: a tip, a reminder, a few words of encouragement.</span></li>
+      <li><%= render "shared/star" %><span><strong>Send anonymously if you like.</strong> No account is needed to send anything, and you can keep your name private.</span></li>
+      <li><%= render "shared/star" %><span><strong>Know when your dua was made.</strong> Leave your email and you'll get one message when the pilgrim marks it made.</span></li>
+      <li><%= render "shared/star" %><span><strong>Private.</strong> Only the pilgrim, and anyone they add to their list, can read what you send.</span></li>
+      <li><%= render "shared/star" %><span><strong>Duas are deleted after the trip.</strong> The day after the pilgrim comes back, every dua on their list is permanently deleted.</span></li>
+      <li><%= render "shared/star" %><span><strong>Notes are kept.</strong> Notes stay with the pilgrim after the trip, so they can come back to them.</span></li>
+      <li><%= render "shared/star" %><span><strong>A private journal.</strong> Pilgrims with an account can keep a day-by-day journal of their trip. Only they can read it, and it's never deleted with the list.</span></li>
+    </ul>
+  </div>
+
+  <div class="button-row" style="justify-content:center">
+    <%= link_to "Start a dua list", new_registration_path, class: "btn" %>
+    <%= link_to "Find someone's list", root_path(anchor: "find"), class: "btn btn-light" %>
+  </div>
+</section>

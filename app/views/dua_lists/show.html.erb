@@ -8,10 +8,18 @@
     <span class="pill pill-copper"><%= @dua_list.trip_label %></span> <%= status_pill(@dua_list) %>
     <h1 style="margin-top:10px"><%= @dua_list.title %></h1>
     <div class="muted small">
-      <%= @dua_list.trip_date&.strftime("%B %-d, %Y") || "No trip date set" %>. <%= closes_in_words(@dua_list) %>
+      <%= trip_dates(@dua_list) %>. <%= closes_in_words(@dua_list) %>
     </div>
   </div>
 </div>
+
+<% if @dua_list.duas_purged? %>
+  <div class="card card-accent mt small">
+    <strong>Your trip is over, and its duas have been deleted.</strong> May Allah accept them. The notes people left you are still here in the Notes tab.
+  </div>
+<% elsif @dua_list.purge_on %>
+  <p class="small muted mt mb-0">Duas on this list will be permanently deleted on <strong><%= @dua_list.purge_on.strftime("%B %-d") %></strong>, the day after you come back. Notes are kept.</p>
+<% end %>
 
 <% if @dua_list.owned_by?(Current.user) && @dua_list.story.blank? %>
   <div class="card flat mt small">

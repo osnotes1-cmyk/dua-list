@@ -79,6 +79,7 @@ main { padding: 28px 0 88px; }
 .nav a, .nav .link-button { color: var(--cream); text-decoration: none; opacity: .85; }
 .nav a:hover, .nav .link-button:hover { opacity: 1; color: var(--cream); }
 .nav a.btn { opacity: 1; }
+@media (max-width: 480px) { .site-header:has(.nav-full) .brand-name { display: none; } }
 @media (max-width: 420px) { .nav { gap: .7rem; font-size: .88rem; } .brand { font-size: 1rem; } .nav a.btn { padding: 8px 11px; } }
 
 /* ---------- Flash & errors ---------- */
@@ -235,6 +236,18 @@ details.optional summary { cursor: pointer; font-weight: 600; font-size: .93rem;
 .leave-choice a.active { background: var(--forest); color: var(--cream); }
 .note-card { border-color: var(--sage); box-shadow: 4px 4px 0 var(--sage); }
 .result { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+/* ---------- Footer, About, Journal ---------- */
+.site-footer { border-top: 2px solid rgba(34, 55, 43, .2); padding: 22px 0 36px; font-size: .9rem; }
+.site-footer .container { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted); }
+.site-footer .star { width: 14px; height: 14px; }
+body.tawaf-body .site-footer { display: none; }
+.about h1 { margin-top: 8px; }
+.about-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.about-list li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; }
+.about-list .star { width: 16px; height: 16px; margin-top: 4px; }
+.journal-date { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 1.1rem; }
+.journal-entry .dua-body { margin-bottom: 12px; }
 
 /* ---------- Tawaf mode ---------- */
 body.tawaf-body { background: var(--lattice-dark) center / 64px 64px, var(--forest); color: var(--cream); }

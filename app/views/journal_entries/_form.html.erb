@@ -1,0 +1,13 @@
+<%= form_with model: entry, url: (entry.persisted? ? journal_entry_path(entry) : journal_entries_path) do |f| %>
+  <%= render "shared/errors", record: entry %>
+  <div class="field" style="max-width:220px">
+    <%= f.label :entry_date, "Day" %>
+    <%= f.date_field :entry_date, required: true %>
+  </div>
+  <div class="field">
+    <%= f.label :body, "What's on your mind?" %>
+    <%= f.text_area :body, required: true, dir: "auto", rows: 7,
+          placeholder: "What happened today, how you felt, a moment you want to remember…" %>
+  </div>
+  <%= f.submit entry.persisted? ? "Save changes" : "Save entry", class: "btn" %>
+<% end %>

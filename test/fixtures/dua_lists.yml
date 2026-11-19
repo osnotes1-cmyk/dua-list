@@ -2,7 +2,8 @@ umrah:
   user: osama
   title: Umrah with Mom
   trip_type: umrah
-  trip_date: 2026-12-20
+  trip_date: <%= 30.days.from_now.to_date %>
+  return_date: <%= 40.days.from_now.to_date %>
   slug: umrah-with-mom-ab12c
   max_per_person: 2
   message: I'll make every dua I receive, insha'Allah.
@@ -11,6 +12,8 @@ closed:
   user: osama
   title: Last Hajj
   trip_type: hajj
+  trip_date: <%= 60.days.ago.to_date %>
+  return_date: <%= 50.days.ago.to_date %>
   slug: last-hajj-zz99y
   max_per_person: 3
   closes_at: <%= 1.day.ago.to_fs(:db) %>

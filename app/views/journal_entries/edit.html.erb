@@ -1,0 +1,4 @@
+<% content_for :title, "Edit journal entry" %>
+<p class="small"><%= link_to "← Journal", journal_entries_path %></p>
+<h1>Edit entry</h1>
+<div class="card"><%= render "form", entry: @entry %></div>

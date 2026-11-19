@@ -20,7 +20,7 @@
       </div>
       <h3><%= list.title %></h3>
       <div class="muted small">
-        <%= list.trip_date ? list.trip_date.strftime("%B %-d, %Y") : "No trip date" %>
+        <%= trip_dates(list) %>
         <% unless list.owned_by?(Current.user) %> · shared by <%= list.user.first_name %><% end %>
       </div>
       <div class="progress"><span style="width: <%= p[:percent] %>%"></span></div>

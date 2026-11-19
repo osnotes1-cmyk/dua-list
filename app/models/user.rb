@@ -2,6 +2,7 @@ class User < ApplicationRecord
   has_secure_password
   has_many :sessions, dependent: :destroy
   has_many :dua_lists, dependent: :destroy
+  has_many :journal_entries, dependent: :destroy
   has_many :list_memberships, dependent: :destroy
   has_many :shared_dua_lists, through: :list_memberships, source: :dua_list
 

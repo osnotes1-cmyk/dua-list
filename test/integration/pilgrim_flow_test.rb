@@ -7,7 +7,7 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     post registration_path, params: { user: { name: "Yusuf Ali", email_address: "yusuf@example.com", password: "supersecret" } }
     assert_redirected_to new_dua_list_path
 
-    post dua_lists_path, params: { dua_list: { title: "Umrah Dec", trip_type: "umrah", max_per_person: 3 } }
+    post dua_lists_path, params: { dua_list: { title: "Umrah Dec", trip_type: "umrah", max_per_person: 3, trip_date: 1.month.from_now.to_date, return_date: (1.month.from_now + 9.days).to_date } }
     list = DuaList.find_by!(title: "Umrah Dec")
     assert_redirected_to dua_list_path(list)
     follow_redirect!
@@ -151,7 +151,7 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
   end
 
   test "find shows a choice when the pilgrim has several open lists" do
-    users(:osama).dua_lists.create!(title: "Hajj 2027", trip_type: "hajj")
+    users(:osama).dua_lists.create!(title: "Hajj 2027", trip_type: "hajj", trip_date: 1.month.from_now, return_date: 1.month.from_now + 10.days)
     get find_path(q: "osama@example.com")
     assert_response :success
     assert_select ".result", 2
@@ -207,5 +207,53 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     delete dua_list_note_path(dua_lists(:umrah), notes(:packing))
     assert_response :not_found
     assert Note.exists?(notes(:packing).id)
+  end
+
+  test "share page tells people when duas will be deleted" do
+    list = dua_lists(:umrah)
+    get share_path(list.slug)
+    assert_select "p", /permanently deleted on #{list.purge_on.strftime("%B %-d")}/
+  end
+
+  test "about page explains the app" do
+    get about_path
+    assert_response :success
+    assert_select "h1", "About Tawaf Duas"
+    assert_select ".about-list li", /Google Forms/
+  end
+
+  test "journal: write, edit and delete entries, labelled by trip day" do
+    sign_in users(:osama)
+    list = dua_lists(:umrah)
+    post journal_entries_path, params: { journal_entry: { entry_date: list.trip_date + 1, body: "Sa'i was harder than I expected." } }
+    entry = JournalEntry.last
+    assert_redirected_to journal_entries_path(anchor: "day-#{entry.entry_date}")
+    follow_redirect!
+    assert_select ".journal-day .pill", "Umrah, day 2"
+    assert_select ".dua-body", /harder than I expected/
+
+    patch journal_entry_path(entry), params: { journal_entry: { body: "Sa'i was beautiful." } }
+    assert_equal "Sa'i was beautiful.", entry.reload.body
+    delete journal_entry_path(entry)
+    assert_not JournalEntry.exists?(entry.id)
+  end
+
+  test "journals are private to their author" do
+    sign_in users(:fatima)
+    get journal_entries_path
+    assert_select ".dua-body", text: /Kaaba for the first time/, count: 0
+    get edit_journal_entry_path(journal_entries(:first))
+    assert_response :not_found
+  end
+
+  test "after the trip the pilgrim sees that duas were deleted and notes kept" do
+    list = dua_lists(:umrah)
+    list.update!(trip_date: 12.days.ago, return_date: 1.day.ago)
+    list.purge_duas!
+    sign_in users(:osama)
+    get dua_list_path(list)
+    assert_select ".card", /duas have been deleted/
+    get share_path(list.slug)
+    assert_select ".card", /closed/
   end
 end

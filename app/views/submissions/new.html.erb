@@ -8,7 +8,7 @@
 
 <div class="invite">
   <%= render "shared/star" %>
-  <div class="trip"><%= @dua_list.trip_label %><%= ", #{@dua_list.trip_date.strftime('%B %-d, %Y')}" if @dua_list.trip_date %></div>
+  <div class="trip"><%= @dua_list.trip_label %>, <%= trip_dates(@dua_list) %></div>
   <h1>Share a dua with <%= @pilgrim.first_name %></h1>
   <% if @dua_list.message.present? %>
     <p class="message" dir="auto">"<%= @dua_list.message %>"</p>
@@ -25,7 +25,7 @@
 
 <% if @dua_list.closed? %>
   <div class="card center">
-    <p class="mb-0">This list has closed and isn't taking new duas or notes. May Allah accept from <%= @pilgrim.first_name %> and from you.</p>
+    <p class="mb-0">This list is closed and isn't taking new duas or notes. May Allah accept from <%= @pilgrim.first_name %> and from you.</p>
   </div>
 <% else %>
   <div data-controller="leave">
@@ -96,5 +96,7 @@
   <p class="center closes"><%= closes_in_words(@dua_list) %></p>
 <% end %>
 
-<p class="center small muted mt">What you send is private. Only <%= @dua_list.pilgrim_names %> can read it.<br>
-  Going yourself? <%= link_to "Make your own dua list", new_registration_path %>.</p>
+<p class="center small muted mt">What you send is private. Only <%= @dua_list.pilgrim_names %> can read it.
+  <% if @dua_list.purge_on %>Duas are permanently deleted on <%= @dua_list.purge_on.strftime("%B %-d") %>, after the trip. Notes are kept for <%= @pilgrim.first_name %>.<% end %><br>
+  <%= link_to "About Tawaf Duas", about_path %> ·
+  <%= link_to "Make your own dua list", new_registration_path %></p>

@@ -4,4 +4,6 @@ class PagesController < ApplicationController
   def home
     redirect_to dua_lists_path if authenticated?
   end
+
+  def about; end
 end

@@ -10,6 +10,7 @@ end
 list = user.dua_lists.find_or_create_by!(title: "Umrah with Family") do |l|
   l.trip_type = "umrah"
   l.trip_date = Date.new(2026, 12, 20)
+  l.return_date = Date.new(2026, 12, 30)
   l.message = "I'll make every dua I receive, insha'Allah. Please keep us in yours too."
 end
 

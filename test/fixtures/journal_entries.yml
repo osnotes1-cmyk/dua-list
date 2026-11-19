@@ -1,0 +1,4 @@
+first:
+  user: osama
+  entry_date: <%= 32.days.from_now.to_date %>
+  body: Saw the Kaaba for the first time today.

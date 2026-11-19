@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_19_192607) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_19_193757) do
   create_table "dua_lists", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "title", null: false
@@ -24,6 +24,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_192607) do
     t.datetime "updated_at", null: false
     t.text "story"
     t.boolean "findable", default: true, null: false
+    t.date "return_date"
+    t.datetime "duas_purged_at"
     t.index ["slug"], name: "index_dua_lists_on_slug", unique: true
     t.index ["user_id"], name: "index_dua_lists_on_user_id"
   end
@@ -43,6 +45,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_192607) do
     t.index ["completed_by_id"], name: "index_dua_requests_on_completed_by_id"
     t.index ["dua_list_id", "status"], name: "index_dua_requests_on_dua_list_id_and_status"
     t.index ["dua_list_id"], name: "index_dua_requests_on_dua_list_id"
+  end
+
+  create_table "journal_entries", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.date "entry_date", null: false
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "entry_date"], name: "index_journal_entries_on_user_id_and_entry_date"
+    t.index ["user_id"], name: "index_journal_entries_on_user_id"
   end
 
   create_table "list_memberships", force: :cascade do |t|
@@ -88,6 +100,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_192607) do
   add_foreign_key "dua_lists", "users"
   add_foreign_key "dua_requests", "dua_lists"
   add_foreign_key "dua_requests", "users", column: "completed_by_id"
+  add_foreign_key "journal_entries", "users"
   add_foreign_key "list_memberships", "dua_lists"
   add_foreign_key "list_memberships", "users"
   add_foreign_key "notes", "dua_lists"

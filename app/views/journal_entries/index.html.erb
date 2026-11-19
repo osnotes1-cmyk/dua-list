@@ -1,0 +1,35 @@
+<% content_for :title, "Journal" %>
+<h1>Journal</h1>
+<p class="muted">Private to you. Write as much or as little as you want each day. Your journal stays even after a trip's duas are deleted.</p>
+
+<div class="card card-accent">
+  <h2>New entry</h2>
+  <%= render "form", entry: @entry %>
+</div>
+
+<% if @entries.empty? %>
+  <div class="empty">
+    <%= render "shared/star" %>
+    <p>Your first entry will show up here.</p>
+  </div>
+<% else %>
+  <% @entries.each do |date, entries| %>
+    <section class="journal-day" id="day-<%= date %>">
+      <div class="divider"><%= render "shared/star" %></div>
+      <h2 class="journal-date">
+        <%= date.strftime("%A, %B %-d, %Y") %>
+        <% if (label = entries.first.day_label) %><span class="pill pill-copper"><%= label %></span><% end %>
+      </h2>
+      <% entries.each do |entry| %>
+        <div class="card journal-entry">
+          <div class="dua-body" dir="auto"><%= entry.body %></div>
+          <div class="button-row">
+            <%= link_to "Edit", edit_journal_entry_path(entry), class: "btn btn-light btn-small" %>
+            <%= button_to "Delete", journal_entry_path(entry), method: :delete, class: "btn btn-danger btn-small",
+                  form: { data: { turbo_confirm: "Delete this journal entry? This can't be undone." } } %>
+          </div>
+        </div>
+      <% end %>
+    </section>
+  <% end %>
+<% end %>

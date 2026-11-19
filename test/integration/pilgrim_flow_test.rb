@@ -333,4 +333,19 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     get share_path(dua_lists(:umrah).slug)
     assert_select "a[href*='ko-fi.com']", 0
   end
+
+  test "old onrender.com links redirect to the real domain, keeping the page" do
+    ENV["CANONICAL_HOST"] = "tawafduas.com"
+    host! "tawaf-duas.onrender.com"
+    get share_path(dua_lists(:umrah).slug, leave: "note")
+    assert_response :moved_permanently
+    assert_equal "https://tawafduas.com/d/#{dua_lists(:umrah).slug}?leave=note", response.location
+    get "/up"
+    assert_response :success
+    host! "tawafduas.com"
+    get root_path
+    assert_response :success
+  ensure
+    ENV.delete("CANONICAL_HOST")
+  end
 end

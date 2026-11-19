@@ -13,6 +13,10 @@ services:
     envVars:
       - key: SECRET_KEY_BASE
         generateValue: true
+      - key: APP_HOST
+        value: tawafduas.com      # used in email links
+      - key: CANONICAL_HOST
+        value: tawafduas.com      # old onrender.com links redirect here
       - key: SOLID_QUEUE_IN_PUMA
         value: "true"
       - key: RAILS_LOG_LEVEL

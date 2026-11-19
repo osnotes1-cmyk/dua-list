@@ -25,10 +25,17 @@
 
 <% if @dua_list.closed? %>
   <div class="card center">
-    <p class="mb-0">This list has closed and isn't taking new duas. May Allah accept from <%= @pilgrim.first_name %> and from you.</p>
+    <p class="mb-0">This list has closed and isn't taking new duas or notes. May Allah accept from <%= @pilgrim.first_name %> and from you.</p>
   </div>
 <% else %>
-  <div class="card">
+  <div data-controller="leave">
+  <div class="leave-choice" role="tablist" aria-label="What would you like to leave?">
+    <%= link_to "Leave a dua", share_path(@dua_list.slug), role: "tab", class: ("active" if @mode == "dua"), "aria-selected": @mode == "dua",
+          data: { action: "leave#choose", leave_target: "tab", mode: "dua" } %>
+    <%= link_to "Leave a note or tip", share_path(@dua_list.slug, leave: "note"), role: "tab", class: ("active" if @mode == "note"), "aria-selected": @mode == "note",
+          data: { action: "leave#choose", leave_target: "tab", mode: "note" } %>
+  </div>
+  <div class="card" data-leave-target="panel" data-mode="dua" <%= "hidden" unless @mode == "dua" %>>
     <%= form_with model: @dua_request, url: share_path(@dua_list.slug), method: :post do |f| %>
       <%= render "shared/errors", record: @dua_request %>
 
@@ -66,8 +73,29 @@
       <%= f.submit "Send my dua", class: "btn btn-block" %>
     <% end %>
   </div>
+  <div class="card" data-leave-target="panel" data-mode="note" <%= "hidden" unless @mode == "note" %>>
+    <%= form_with model: @note, url: share_notes_path(@dua_list.slug), method: :post do |f| %>
+      <%= render "shared/errors", record: @note %>
+      <div class="field" data-controller="word-count" data-word-count-max-value="<%= Note::MAX_WORDS %>">
+        <%= f.label :body, "Your note" %>
+        <%= f.text_area :body, required: true, dir: "auto", placeholder: "A tip from your own trip, a reminder, or a few words of encouragement…",
+              data: { word_count_target: "input", action: "input->word-count#update" } %>
+        <div class="word-count" data-word-count-target="output">0 / <%= Note::MAX_WORDS %> words</div>
+        <div class="hint">For example: what to pack, the best time to go to the Haram, or a dua you love.</div>
+      </div>
+      <div class="field">
+        <%= f.label :author_name, "Your name" %>
+        <%= f.text_field :author_name, autocomplete: "name", maxlength: 60 %>
+      </div>
+      <div class="field">
+        <label class="check"><%= f.check_box :anonymous %> <span>Keep my name private<br><span class="hint">Your note will show as "Anonymous".</span></span></label>
+      </div>
+      <%= f.submit "Send my note", class: "btn btn-block" %>
+    <% end %>
+  </div>
+  </div>
   <p class="center closes"><%= closes_in_words(@dua_list) %></p>
 <% end %>
 
-<p class="center small muted mt">Your dua is private — only <%= @dua_list.pilgrim_names %> can read it.<br>
+<p class="center small muted mt">What you send is private. Only <%= @dua_list.pilgrim_names %> can read it.<br>
   Going yourself? <%= link_to "Make your own dua list", new_registration_path %>.</p>

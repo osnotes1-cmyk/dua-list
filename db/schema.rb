@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_19_183144) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_19_192607) do
   create_table "dua_lists", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "title", null: false
@@ -55,6 +55,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_183144) do
     t.index ["user_id"], name: "index_list_memberships_on_user_id"
   end
 
+  create_table "notes", force: :cascade do |t|
+    t.integer "dua_list_id", null: false
+    t.string "author_name"
+    t.boolean "anonymous", default: false, null: false
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["dua_list_id"], name: "index_notes_on_dua_list_id"
+  end
+
   create_table "sessions", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "ip_address"
@@ -80,5 +90,6 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_183144) do
   add_foreign_key "dua_requests", "users", column: "completed_by_id"
   add_foreign_key "list_memberships", "dua_lists"
   add_foreign_key "list_memberships", "users"
+  add_foreign_key "notes", "dua_lists"
   add_foreign_key "sessions", "users"
 end

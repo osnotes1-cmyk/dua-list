@@ -1,15 +1,21 @@
-<% content_for :title, "Dua sent" %>
+<% note = params[:kind] == "note" %>
+<% content_for :title, note ? "Note sent" : "Dua sent" %>
 <% content_for :container_class, "narrow" %>
 <% content_for :hide_auth_nav, true %>
 <div class="card center" style="padding:40px 24px">
   <%= render "shared/star", css: "star-lg" %>
   <h1>JazakAllah khair</h1>
-  <p><%= @pilgrim.first_name %> has your dua<%= " and will make it during their #{@dua_list.trip_label}" %>, insha'Allah.</p>
-  <% if params[:emailed] == "true" %>
-    <p class="muted small">We'll email you when it's been made.</p>
+  <% if note %>
+    <p><%= @pilgrim.first_name %> will see your note before their <%= @dua_list.trip_label %>.</p>
+  <% else %>
+    <p><%= @pilgrim.first_name %> has your dua and will make it during their <%= @dua_list.trip_label %>, insha'Allah.</p>
+    <% if params[:emailed] == "true" %>
+      <p class="muted small">We'll email you when it's been made.</p>
+    <% end %>
   <% end %>
   <div class="button-row" style="justify-content:center">
-    <%= link_to "Send another dua", share_path(@dua_list.slug), class: "btn btn-light" %>
+    <%= link_to "Send a dua", share_path(@dua_list.slug), class: "btn btn-light" %>
+    <%= link_to "Leave a note", share_path(@dua_list.slug, leave: "note"), class: "btn btn-light" %>
   </div>
 </div>
 <p class="center small muted">Going for Hajj or Umrah yourself? <%= link_to "Make your own list", new_registration_path %>.</p>

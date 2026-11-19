@@ -6,6 +6,7 @@ class DuaList < ApplicationRecord
 
   belongs_to :user
   has_many :dua_requests, dependent: :destroy
+  has_many :notes, dependent: :destroy
   has_many :list_memberships, dependent: :destroy
   has_many :co_pilgrims, through: :list_memberships, source: :user
 

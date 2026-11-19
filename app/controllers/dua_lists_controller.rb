@@ -7,8 +7,9 @@ class DuaListsController < ApplicationController
   end
 
   def show
-    @filter   = params[:filter].presence_in(%w[pending completed hidden]) || "pending"
-    @requests = @dua_list.dua_requests.where(status: @filter).oldest_first
+    @filter   = params[:filter].presence_in(%w[pending completed hidden notes]) || "pending"
+    @requests = @filter == "notes" ? DuaRequest.none : @dua_list.dua_requests.where(status: @filter).oldest_first
+    @notes    = @dua_list.notes.newest_first if @filter == "notes"
     @progress = @dua_list.progress
     @counts   = @dua_list.dua_requests.group(:status).count
   end

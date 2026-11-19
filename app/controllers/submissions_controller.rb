@@ -7,6 +7,8 @@ class SubmissionsController < ApplicationController
 
   def new
     @dua_request = @dua_list.dua_requests.new
+    @note = @dua_list.notes.new
+    @mode = params[:leave] == "note" ? "note" : "dua"
   end
 
   def create
@@ -14,6 +16,8 @@ class SubmissionsController < ApplicationController
     if @dua_request.save
       redirect_to share_thanks_path(@dua_list.slug, emailed: @dua_request.submitter_email.present?)
     else
+      @note = @dua_list.notes.new
+      @mode = "dua"
       render :new, status: :unprocessable_entity
     end
   end

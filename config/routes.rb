@@ -13,6 +13,7 @@ Rails.application.routes.draw do
       patch :close
       patch :reopen
     end
+    resources :notes, only: %i[destroy]
     resources :list_memberships, only: %i[create destroy], path: "co-pilgrims"
     resources :dua_requests, only: %i[destroy], path: "duas" do
       member do
@@ -27,6 +28,7 @@ Rails.application.routes.draw do
   get  "d/:slug"        => "submissions#new",    as: :share
   post "d/:slug"        => "submissions#create"
   get  "d/:slug/thanks" => "submissions#thanks", as: :share_thanks
+  post "d/:slug/notes"  => "notes#create",       as: :share_notes
 
   # PWA (installable + offline tawaf mode)
   get "manifest"       => "rails/pwa#manifest",       as: :pwa_manifest

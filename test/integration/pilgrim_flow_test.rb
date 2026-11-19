@@ -171,4 +171,41 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     assert_redirected_to dua_lists_path
     assert_equal "3125550100", users(:osama).reload.phone
   end
+
+  test "someone can leave a note instead of a dua" do
+    list = dua_lists(:umrah)
+    get share_path(list.slug, leave: "note")
+    assert_select ".leave-choice a.active", "Leave a note or tip"
+    assert_difference -> { list.notes.count } do
+      post share_notes_path(list.slug), params: { note: { author_name: "Sara", body: "Go to the Haram for Fajr, it's calmest then." } }
+    end
+    assert_redirected_to share_thanks_path(list.slug, kind: "note")
+    follow_redirect!
+    assert_select "p", /will see your note/
+  end
+
+  test "an empty note re-renders the note form with errors" do
+    post share_notes_path(dua_lists(:umrah).slug), params: { note: { author_name: "", body: "" } }
+    assert_response :unprocessable_entity
+    assert_select ".leave-choice a.active", "Leave a note or tip"
+    assert_select ".errors"
+  end
+
+  test "notes appear in their own tab, not in tawaf mode" do
+    list = dua_lists(:umrah)
+    sign_in users(:osama)
+    get dua_list_path(list, filter: "notes")
+    assert_select ".note-card .dua-body", /foldable prayer mat/
+    get tawaf_dua_list_path(list)
+    assert_select ".tawaf-text", text: /prayer mat/, count: 0
+    delete dua_list_note_path(list, notes(:packing))
+    assert_not Note.exists?(notes(:packing).id)
+  end
+
+  test "strangers can't delete notes" do
+    sign_in users(:stranger)
+    delete dua_list_note_path(dua_lists(:umrah), notes(:packing))
+    assert_response :not_found
+    assert Note.exists?(notes(:packing).id)
+  end
 end

@@ -68,9 +68,31 @@
       <%= label %> <span class="count">(<%= @counts.fetch(key, 0) %>)</span>
     <% end %>
   <% end %>
+  <%= link_to dua_list_path(@dua_list, filter: "notes"), class: ("active" if @filter == "notes") do %>
+    Notes <span class="count">(<%= @dua_list.notes.count %>)</span>
+  <% end %>
 </nav>
 
-<% if @requests.empty? %>
+<% if @filter == "notes" %>
+  <% if @notes.empty? %>
+    <div class="empty">
+      <%= render "shared/star" %>
+      <p>No notes yet. People can leave tips and encouragement from your share page.</p>
+    </div>
+  <% else %>
+    <% @notes.each do |note| %>
+      <div class="card note-card" id="<%= dom_id(note) %>">
+        <div class="dua-meta">
+          <strong><%= note.display_name %></strong>
+          <span><%= time_ago_in_words(note.created_at) %> ago</span>
+        </div>
+        <div class="dua-body" dir="auto"><%= note.body %></div>
+        <%= button_to "Delete", dua_list_note_path(@dua_list, note), method: :delete, class: "btn btn-danger btn-small",
+              form: { data: { turbo_confirm: "Delete this note?" } } %>
+      </div>
+    <% end %>
+  <% end %>
+<% elsif @requests.empty? %>
   <div class="empty">
     <% if @filter == "pending" && @counts.values.sum.zero? %>
       <%= render "shared/star" %>

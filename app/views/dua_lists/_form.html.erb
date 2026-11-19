@@ -1,0 +1,40 @@
+<%= form_with model: dua_list do |f| %>
+  <%= render "shared/errors", record: dua_list %>
+  <div class="field">
+    <%= f.label :title, "List name" %>
+    <%= f.text_field :title, required: true, autofocus: dua_list.new_record?, placeholder: "e.g. Umrah with Mom, December 2026", maxlength: 80 %>
+  </div>
+  <div class="grid-2">
+    <div class="field">
+      <%= f.label :trip_type, "Occasion" %>
+      <%= f.select :trip_type, DuaList::TRIP_TYPES.map { |k, v| [v, k] } %>
+    </div>
+    <div class="field">
+      <%= f.label :trip_date, "Trip date" %>
+      <%= f.date_field :trip_date %>
+    </div>
+  </div>
+  <div class="field">
+    <%= f.label :message, "Note to family & friends (optional)" %>
+    <%= f.text_area :message, rows: 3, maxlength: 500, placeholder: "I'll make every dua I receive, insha'Allah. Please keep me in yours too.", style: "min-height:90px" %>
+  </div>
+  <div class="field">
+    <%= f.label :story, "Your story (optional)" %>
+    <%= f.text_area :story, rows: 8, maxlength: 5000, dir: "auto",
+          placeholder: "Is this your first time? What are you hoping to get out of it? What are you most looking forward to? Who are you going with?" %>
+    <div class="hint">Shown at the top of your share page so people know what this trip means to you. Blank lines start new paragraphs.</div>
+  </div>
+  <div class="grid-2">
+    <div class="field">
+      <%= f.label :closes_at, "Stop accepting duas on" %>
+      <%= f.datetime_local_field :closes_at %>
+      <div class="hint">Leave empty to keep it open. You can close it any time.</div>
+    </div>
+    <div class="field">
+      <%= f.label :max_per_person, "Duas per person" %>
+      <%= f.number_field :max_per_person, in: 1..20 %>
+      <div class="hint">Counted by email address.</div>
+    </div>
+  </div>
+  <%= f.submit dua_list.new_record? ? "Create list" : "Save changes", class: "btn btn-block" %>
+<% end %>

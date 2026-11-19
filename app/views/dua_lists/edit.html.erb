@@ -1,0 +1,11 @@
+<% content_for :title, "Edit #{@dua_list.title}" %>
+<% content_for :container_class, "narrow" %>
+<p class="small"><%= link_to "← Back to list", @dua_list %></p>
+<h1>Edit list</h1>
+<div class="card"><%= render "form", dua_list: @dua_list %></div>
+<div class="card flat">
+  <h3>Delete this list</h3>
+  <p class="muted small">This permanently deletes the list and every dua in it.</p>
+  <%= button_to "Delete list", @dua_list, method: :delete, class: "btn btn-danger btn-small",
+        form: { data: { turbo_confirm: "Delete this list and all its duas? This can't be undone." } } %>
+</div>

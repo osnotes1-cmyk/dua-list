@@ -1,0 +1,39 @@
+<% content_for :title, "Tawaf mode · #{@dua_list.title}" %>
+<% content_for :body_class, "tawaf-body" %>
+<% content_for :no_container, true %>
+
+<div class="tawaf" data-controller="tawaf"
+     data-tawaf-list-value="<%= @dua_list.slug %>"
+     data-tawaf-total-value="<%= @requests.size %>">
+  <div class="tawaf-top">
+    <%= link_to "✕ Exit", dua_list_path(@dua_list) %>
+    <span data-tawaf-target="counter"></span>
+    <button type="button" class="textsize" data-action="tawaf#toggleSize" aria-label="Change text size">Aa</button>
+  </div>
+  <div class="progress"><span data-tawaf-target="bar" style="width:0%"></span></div>
+
+  <div class="tawaf-stage">
+    <% @requests.each do |req| %>
+      <div class="tawaf-card" data-tawaf-target="card" data-id="<%= req.id %>"
+           data-url="<%= complete_dua_list_dua_request_path(@dua_list, req) %>">
+        <div class="tawaf-name">For <%= req.display_name %></div>
+        <div class="tawaf-text" dir="auto"><%= req.body %></div>
+      </div>
+    <% end %>
+
+    <div class="tawaf-done" data-tawaf-target="done">
+      <div class="big">🤲</div>
+      <h2>Alhamdulillah</h2>
+      <p>You've gone through every dua on this list.</p>
+      <%= link_to "Back to list", dua_list_path(@dua_list), class: "btn btn-gold" %>
+    </div>
+  </div>
+
+  <div data-tawaf-target="actions">
+    <div class="tawaf-actions">
+      <button type="button" class="btn btn-skip" data-action="tawaf#skip">Later</button>
+      <button type="button" class="btn btn-done" data-action="tawaf#done">✓ Made this dua</button>
+    </div>
+  </div>
+  <div class="sync-status" data-tawaf-target="status"></div>
+</div>

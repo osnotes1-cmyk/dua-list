@@ -1,0 +1,16 @@
+umrah:
+  user: osama
+  title: Umrah with Mom
+  trip_type: umrah
+  trip_date: 2026-12-20
+  slug: umrah-with-mom-ab12c
+  max_per_person: 2
+  message: I'll make every dua I receive, insha'Allah.
+
+closed:
+  user: osama
+  title: Last Ramadan
+  trip_type: ramadan
+  slug: last-ramadan-zz99y
+  max_per_person: 3
+  closes_at: <%= 1.day.ago.to_fs(:db) %>

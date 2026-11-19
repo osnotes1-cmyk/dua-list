@@ -1,0 +1,59 @@
+class DuaRequest < ApplicationRecord
+  MAX_WORDS = 150
+
+  belongs_to :dua_list
+  belongs_to :completed_by, class_name: "User", optional: true
+
+  enum :status, { pending: 0, completed: 1, hidden: 2 }
+
+  normalizes :submitter_email, with: ->(e) { e.strip.downcase.presence }
+  normalizes :submitter_name,  with: ->(n) { n.strip.presence }
+  normalizes :submitter_phone, with: ->(p) { p.gsub(/[^\d+]/, "").presence }
+  normalizes :body,            with: ->(b) { b.strip }
+
+  validates :body, presence: true, length: { maximum: 2000 }
+  validates :submitter_name, presence: true, length: { maximum: 60 }, unless: :anonymous?
+  validates :submitter_email, format: { with: URI::MailTo::EMAIL_REGEXP }, allow_blank: true
+  validates :submitter_phone, format: { with: /\A\+?\d{8,15}\z/, message: "should include country code, e.g. +1 312 555 0100" }, allow_blank: true
+  validate :body_word_limit
+  validate :list_is_open, on: :create
+  validate :within_per_person_limit, on: :create
+
+  scope :oldest_first, -> { order(created_at: :asc) }
+
+  def display_name
+    anonymous? || submitter_name.blank? ? "Anonymous" : submitter_name
+  end
+
+  def word_count = body.to_s.split.size
+
+  # Marks the dua as made and lets the submitter know (if they left an email).
+  def complete!(by: nil)
+    return if completed?
+    update!(status: :completed, completed_at: Time.current, completed_by: by)
+    DuaMailer.completed(self).deliver_later if submitter_email.present?
+    WhatsappNotifyJob.perform_later(self) if submitter_phone.present? && WhatsappNotifier.configured?
+  end
+
+  def reopen!
+    update!(status: :pending, completed_at: nil, completed_by: nil)
+  end
+
+  private
+
+  def body_word_limit
+    errors.add(:body, "must be #{MAX_WORDS} words or fewer") if word_count > MAX_WORDS
+  end
+
+  def list_is_open
+    errors.add(:base, "This list is closed and isn't taking new duas.") if dua_list&.closed?
+  end
+
+  def within_per_person_limit
+    return if submitter_email.blank? || dua_list.nil?
+    already = dua_list.dua_requests.where(submitter_email:).count
+    if already >= dua_list.max_per_person
+      errors.add(:base, "You've reached the limit of #{dua_list.max_per_person} duas for this list.")
+    end
+  end
+end

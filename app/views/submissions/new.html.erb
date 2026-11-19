@@ -1,0 +1,72 @@
+<% content_for :title, "Share a dua with #{@pilgrim.first_name}" %>
+<% content_for :container_class, "narrow" %>
+<% content_for :hide_auth_nav, true %>
+<% content_for :head do %>
+  <meta property="og:title" content="Share a dua with <%= @pilgrim.first_name %>">
+  <meta property="og:description" content="<%= @pilgrim.first_name %> is going for <%= @dua_list.trip_label %> and will make your dua, insha'Allah.">
+<% end %>
+
+<div class="invite">
+  <div class="trip"><%= @dua_list.trip_label %><%= " · #{@dua_list.trip_date.strftime('%B %-d, %Y')}" if @dua_list.trip_date %></div>
+  <h1 style="margin-top:6px">Share a dua with <%= @pilgrim.first_name %></h1>
+  <% if @dua_list.message.present? %>
+    <p class="message" dir="auto">"<%= @dua_list.message %>"</p>
+  <% end %>
+</div>
+
+<% if @dua_list.story.present? %>
+  <article class="card story" data-controller="story">
+    <h2 class="story-title"><%= @pilgrim.first_name %>'s story</h2>
+    <div class="story-body" dir="auto" data-story-target="body"><%= simple_format(@dua_list.story) %></div>
+    <button type="button" class="link-button story-toggle" hidden data-story-target="toggle" data-action="story#toggle">Read more</button>
+  </article>
+<% end %>
+
+<% if @dua_list.closed? %>
+  <div class="card center">
+    <p class="mb-0">This list has closed and isn't taking new duas. May Allah accept from <%= @pilgrim.first_name %> and from you.</p>
+  </div>
+<% else %>
+  <div class="card">
+    <%= form_with model: @dua_request, url: share_path(@dua_list.slug), method: :post do |f| %>
+      <%= render "shared/errors", record: @dua_request %>
+
+      <div class="field" data-controller="word-count" data-word-count-max-value="<%= DuaRequest::MAX_WORDS %>">
+        <%= f.label :body, "Your dua" %>
+        <%= f.text_area :body, required: true, dir: "auto", placeholder: "O Allah, grant my family good health and…",
+              data: { word_count_target: "input", action: "input->word-count#update" } %>
+        <div class="word-count" data-word-count-target="output">0 / <%= DuaRequest::MAX_WORDS %> words</div>
+        <div class="hint">Any language is fine, including Arabic.</div>
+      </div>
+
+      <div class="field">
+        <%= f.label :submitter_name, "Your name" %>
+        <%= f.text_field :submitter_name, autocomplete: "name", maxlength: 60 %>
+      </div>
+      <div class="field">
+        <label class="check"><%= f.check_box :anonymous %> <span>Keep my name private<br><span class="hint">Your dua will show as "Anonymous".</span></span></label>
+      </div>
+
+      <details class="optional" <%= "open" if @dua_request.submitter_email.present? || @dua_request.submitter_phone.present? || @dua_request.errors.any? %>>
+        <summary>Get notified when it's made (optional)</summary>
+        <div class="field">
+          <%= f.label :submitter_email, "Email" %>
+          <%= f.email_field :submitter_email, autocomplete: "email" %>
+        </div>
+        <% if WhatsappNotifier.configured? %>
+          <div class="field">
+            <%= f.label :submitter_phone, "WhatsApp number" %>
+            <%= f.telephone_field :submitter_phone, autocomplete: "tel", placeholder: "+1 312 555 0100" %>
+          </div>
+        <% end %>
+        <p class="hint">Only used to tell you your dua was made. Never shown to anyone.</p>
+      </details>
+
+      <%= f.submit "Send my dua", class: "btn btn-block" %>
+    <% end %>
+  </div>
+  <p class="center closes"><%= closes_in_words(@dua_list) %></p>
+<% end %>
+
+<p class="center small muted mt">Your dua is private — only <%= @dua_list.pilgrim_names %> can read it.<br>
+  Going yourself? <%= link_to "Make your own dua list", new_registration_path %>.</p>

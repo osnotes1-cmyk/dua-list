@@ -1,0 +1,16 @@
+<% content_for :title, "Start a dua list" %>
+<% content_for :container_class, "narrow" %>
+<h1>Start your dua list</h1>
+<p class="muted">Takes 30 seconds. People submitting duas won't need an account.</p>
+<div class="card">
+  <%= form_with model: @user, url: registration_path do |f| %>
+    <%= render "shared/errors", record: @user %>
+    <div class="field"><%= f.label :name, "Your name" %><%= f.text_field :name, required: true, autofocus: true, autocomplete: "name", placeholder: "e.g. Osama Syed" %>
+      <div class="hint">Shown on your share page, like "Share a dua with Osama".</div></div>
+    <div class="field"><%= f.label :email_address, "Email" %><%= f.email_field :email_address, required: true, autocomplete: "email" %></div>
+    <div class="field"><%= f.label :password %><%= f.password_field :password, required: true, autocomplete: "new-password", minlength: 8, maxlength: 72 %>
+      <div class="hint">At least 8 characters.</div></div>
+    <%= f.submit "Create account", class: "btn btn-block" %>
+  <% end %>
+</div>
+<p class="center small muted">Already have an account? <%= link_to "Sign in", new_session_path %></p>

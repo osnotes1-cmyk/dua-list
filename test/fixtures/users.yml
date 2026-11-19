@@ -1,0 +1,14 @@
+osama:
+  name: Osama Syed
+  email_address: osama@example.com
+  password_digest: <%= BCrypt::Password.create("password123") %>
+
+fatima:
+  name: Fatima Khan
+  email_address: fatima@example.com
+  password_digest: <%= BCrypt::Password.create("password123") %>
+
+stranger:
+  name: Someone Else
+  email_address: stranger@example.com
+  password_digest: <%= BCrypt::Password.create("password123") %>

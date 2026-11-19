@@ -1,0 +1,10 @@
+Assalamu alaikum<%= " #{@dua_request.submitter_name}" unless @dua_request.anonymous? || @dua_request.submitter_name.blank? %>,
+
+<%= @pilgrim.name %> just made the dua you shared with them for their <%= @dua_list.trip_label %>:
+
+"<%= @dua_request.body %>"
+
+May Allah accept it and grant you what's best. Ameen.
+
+--
+Sent by Dua List. You're getting this because you asked to be notified when your dua was made.

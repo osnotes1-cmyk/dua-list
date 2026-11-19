@@ -1,0 +1,130 @@
+<% content_for :title, @dua_list.title %>
+<% owner = @dua_list.owned_by?(Current.user) %>
+
+<p class="small"><%= link_to "← My lists", dua_lists_path %></p>
+
+<div class="spread">
+  <div>
+    <span class="pill pill-gold"><%= @dua_list.trip_label %></span> <%= status_pill(@dua_list) %>
+    <h1 style="margin-top:10px"><%= @dua_list.title %></h1>
+    <div class="muted small">
+      <%= @dua_list.trip_date&.strftime("%B %-d, %Y") || "No trip date" %> · <%= closes_in_words(@dua_list) %>
+    </div>
+  </div>
+</div>
+
+<% if @dua_list.owned_by?(Current.user) && @dua_list.story.blank? %>
+  <div class="card flat mt small">
+    ✍️ <strong>Add your story.</strong> Tell people what this trip means to you. It shows at the top of your share page.
+    <%= link_to "Write it →", edit_dua_list_path(@dua_list) %>
+  </div>
+<% end %>
+
+<div class="card mt">
+  <div class="spread">
+    <strong><%= @progress[:done] %> of <%= pluralize(@progress[:total], "dua") %> made</strong>
+    <% if @counts.fetch("pending", 0) > 0 %>
+      <%= link_to "Start tawaf mode →", tawaf_dua_list_path(@dua_list), class: "btn btn-gold btn-small" %>
+    <% end %>
+  </div>
+  <div class="progress"><span style="width: <%= @progress[:percent] %>%"></span></div>
+</div>
+
+<div class="card card-gold" data-controller="clipboard">
+  <h3 class="mb-0">Share link</h3>
+  <p class="small muted mb-0">Anyone with this link can leave a dua. Only you<%= " and your co-pilgrims" if @dua_list.co_pilgrims.any? %> can read them.</p>
+  <div class="share-url">
+    <input type="text" readonly value="<%= share_url(@dua_list.slug) %>" data-clipboard-target="source" aria-label="Share link">
+    <button type="button" class="btn btn-light btn-small" data-action="clipboard#copy" data-clipboard-target="button">Copy</button>
+  </div>
+  <div class="button-row">
+    <%= link_to "Share on WhatsApp", whatsapp_share_url(@dua_list), class: "btn btn-whatsapp btn-small", target: "_blank", rel: "noopener" %>
+    <%= link_to "Preview page", share_path(@dua_list.slug), class: "btn btn-light btn-small", target: "_blank", rel: "noopener" %>
+    <% if owner %>
+      <% if @dua_list.open? %>
+        <%= button_to "Close list", close_dua_list_path(@dua_list), method: :patch, class: "btn btn-light btn-small" %>
+      <% else %>
+        <%= button_to "Reopen list", reopen_dua_list_path(@dua_list), method: :patch, class: "btn btn-light btn-small" %>
+      <% end %>
+      <%= link_to "Edit", edit_dua_list_path(@dua_list), class: "btn btn-light btn-small" %>
+    <% end %>
+  </div>
+</div>
+
+<nav class="tabs">
+  <% { "pending" => "To make", "completed" => "Made", "hidden" => "Hidden" }.each do |key, label| %>
+    <%= link_to dua_list_path(@dua_list, filter: key), class: ("active" if @filter == key) do %>
+      <%= label %> <span class="count">(<%= @counts.fetch(key, 0) %>)</span>
+    <% end %>
+  <% end %>
+</nav>
+
+<% if @requests.empty? %>
+  <div class="empty">
+    <% if @filter == "pending" && @counts.values.sum.zero? %>
+      <div class="big">📭</div>
+      <p>No duas yet. Share your link to start collecting them.</p>
+    <% elsif @filter == "pending" %>
+      <div class="big">✨</div>
+      <p>Alhamdulillah, every dua on this list has been made.</p>
+    <% else %>
+      <p>Nothing here.</p>
+    <% end %>
+  </div>
+<% else %>
+  <% @requests.each do |req| %>
+    <div class="card dua <%= req.status %>" id="<%= dom_id(req) %>">
+      <div class="dua-meta">
+        <strong><%= req.display_name %></strong>
+        <span><%= time_ago_in_words(req.created_at) %> ago</span>
+      </div>
+      <div class="dua-body" dir="auto"><%= req.body %></div>
+      <div class="spread">
+        <div class="button-row">
+          <% case req.status %>
+          <% when "pending" %>
+            <%= button_to "✓ Made this dua", complete_dua_list_dua_request_path(@dua_list, req), method: :patch, class: "btn btn-small" %>
+            <%= button_to "Hide", hide_dua_list_dua_request_path(@dua_list, req), method: :patch, class: "btn btn-light btn-small" %>
+          <% when "completed" %>
+            <%= button_to "Undo", undo_dua_list_dua_request_path(@dua_list, req), method: :patch, class: "btn btn-light btn-small" %>
+          <% when "hidden" %>
+            <%= button_to "Move back to queue", undo_dua_list_dua_request_path(@dua_list, req), method: :patch, class: "btn btn-light btn-small" %>
+            <%= button_to "Delete", dua_list_dua_request_path(@dua_list, req), method: :delete, class: "btn btn-danger btn-small",
+                  form: { data: { turbo_confirm: "Delete this dua permanently?" } } %>
+          <% end %>
+        </div>
+        <span class="small muted">
+          <% if req.completed? %>
+            Made <%= time_ago_in_words(req.completed_at) %> ago<%= " by #{req.completed_by.first_name}" if req.completed_by && @dua_list.co_pilgrims.any? %>
+            <%= " · notified" if req.submitter_email.present? || req.submitter_phone.present? %>
+          <% elsif req.submitter_email.present? || req.submitter_phone.present? %>
+            Will be notified
+          <% end %>
+        </span>
+      </div>
+    </div>
+  <% end %>
+<% end %>
+
+<hr class="divider">
+
+<div class="card flat">
+  <h3>Co-pilgrims</h3>
+  <p class="small muted">Travelling with someone? Add them so they can read and mark duas too.</p>
+  <div class="member"><span><%= @dua_list.user.name %></span><span class="pill">Creator</span></div>
+  <% @dua_list.list_memberships.includes(:user).each do |m| %>
+    <div class="member">
+      <span><%= m.user.name %> <span class="muted small"><%= m.user.email_address %></span></span>
+      <% if owner %>
+        <%= button_to "Remove", dua_list_list_membership_path(@dua_list, m), method: :delete, class: "link-button" %>
+      <% end %>
+    </div>
+  <% end %>
+  <% if owner %>
+    <%= form_with url: dua_list_list_memberships_path(@dua_list), class: "inline-form mt" do |f| %>
+      <%= f.email_field :email_address, placeholder: "Their account email", required: true, "aria-label": "Co-pilgrim email" %>
+      <%= f.submit "Add", class: "btn btn-small" %>
+    <% end %>
+    <p class="hint">They need an account first.</p>
+  <% end %>
+</div>

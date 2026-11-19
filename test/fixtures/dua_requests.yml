@@ -1,0 +1,12 @@
+health:
+  dua_list: umrah
+  submitter_name: Aunty Rubina
+  submitter_email: rubina@example.com
+  body: O Allah, grant my family good health.
+  status: 0
+
+anon:
+  dua_list: umrah
+  anonymous: true
+  body: اللهم اغفر لي
+  status: 0

@@ -1,10 +1,8 @@
 <% content_for :title, "Share a dua with #{@pilgrim.first_name}" %>
 <% content_for :container_class, "narrow" %>
 <% content_for :hide_auth_nav, true %>
-<% content_for :head do %>
-  <meta property="og:title" content="Share a dua with <%= @pilgrim.first_name %>">
-  <meta property="og:description" content="<%= @pilgrim.first_name %> is going for <%= @dua_list.trip_label %> and will make your dua, insha'Allah.">
-<% end %>
+<% content_for :og_title, "Share a dua with #{@pilgrim.first_name}" %>
+<% content_for :og_description, "#{@pilgrim.first_name} is going for #{@dua_list.trip_label} and will make your dua, insha'Allah. Send a dua or a note." %>
 
 <div class="invite">
   <%= render "shared/star" %>

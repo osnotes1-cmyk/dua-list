@@ -1,3 +1,5 @@
-<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="256" cy="256" r="256" fill="red"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#22372b"/>
+  <g transform="translate(96 96) scale(3.2)"><path d="M50.00 2.00 L64.06 16.06 L83.94 16.06 L83.94 35.94 L98.00 50.00 L83.94 64.06 L83.94 83.94 L64.06 83.94 L50.00 98.00 L35.94 83.94 L16.06 83.94 L16.06 64.06 L2.00 50.00 L16.06 35.94 L16.06 16.06 L35.94 16.06Z" fill="#c77d3a"/></g>
+  <circle cx="256" cy="256" r="58" fill="none" stroke="#f4efe6" stroke-width="10"/>
 </svg>

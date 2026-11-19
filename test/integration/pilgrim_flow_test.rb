@@ -304,4 +304,12 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     assert_select "details input[type=email]", 0
     assert_select ".option strong", { text: "Send anonymously", count: 2 }
   end
+
+  test "link previews use the Tawaf Duas image and a personal title on share pages" do
+    get root_path
+    assert_select "meta[property='og:image'][content*='/og-image.png']"
+    assert_select "meta[property='og:title'][content='Tawaf Duas']"
+    get share_path(dua_lists(:umrah).slug)
+    assert_select "meta[property='og:title'][content='Share a dua with Osama']", 1
+  end
 end

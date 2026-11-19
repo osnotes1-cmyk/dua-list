@@ -5,8 +5,8 @@
 <div class="card">
   <%= form_with model: @user, url: registration_path do |f| %>
     <%= render "shared/errors", record: @user %>
-    <div class="field"><%= f.label :name, "Your name" %><%= f.text_field :name, required: true, autofocus: true, autocomplete: "name", placeholder: "e.g. Osama Syed" %>
-      <div class="hint">Shown on your share page, like "Share a dua with Osama".</div></div>
+    <div class="field"><%= f.label :name, "Your name" %><%= f.text_field :name, required: true, autofocus: true, autocomplete: "name", placeholder: "e.g. Aisha Rahman" %>
+      <div class="hint">Shown on your share page, like "Share a dua with Aisha".</div></div>
     <div class="field"><%= f.label :email_address, "Email" %><%= f.email_field :email_address, required: true, autocomplete: "email" %></div>
     <div class="field"><%= f.label :phone, "Phone number (optional)" %><%= f.telephone_field :phone, autocomplete: "tel", placeholder: "+1 312 555 0100" %>
       <div class="hint">So family can find your list by your number. It's never shown to anyone.</div></div>

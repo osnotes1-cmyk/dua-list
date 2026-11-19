@@ -265,7 +265,8 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     assert_select "li", /imitates the look, name, or features/
     get privacy_path
     assert_select "h1", "Privacy Policy"
-    assert_select ".copyright", /© #{Date.current.year} Osama Syed/
+    assert_select ".copyright", /© #{Date.current.year} Tawaf Duas™/
+    assert_no_match(/Osama/, response.body)
     get share_path(dua_lists(:umrah).slug)
     assert_select ".hint a[href=?]", terms_path
   end

@@ -320,4 +320,14 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     assert_select "h1", "Carry their duas with you."
     assert_select "meta[property='og:title'][content='Tawaf Duas']"
   end
+
+  test "About and thank-you pages link to Ko-fi support, not the dua form" do
+    get about_path
+    assert_select "a[href='https://ko-fi.com/tawafduas']", "Support on Ko-fi"
+    assert_select ".support-card .hint", /not a registered charity/
+    get share_thanks_path(dua_lists(:umrah).slug)
+    assert_select "a[href='https://ko-fi.com/tawafduas']"
+    get share_path(dua_lists(:umrah).slug)
+    assert_select "a[href*='ko-fi.com']", 0
+  end
 end

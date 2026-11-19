@@ -26,6 +26,13 @@
     </ul>
   </div>
 
+  <div class="card card-accent support-card">
+    <h2>Support Tawaf Duas</h2>
+    <p>Tawaf Duas is free for every pilgrim, with no ads. If you'd like to help cover the costs of running it, you can support it on Ko-fi.</p>
+    <p class="hint">Tawaf Duas is not a registered charity, so support isn't tax-deductible and isn't zakat.</p>
+    <%= link_to "Support on Ko-fi", "https://ko-fi.com/tawafduas", class: "btn btn-copper", target: "_blank", rel: "noopener" %>
+  </div>
+
   <div class="button-row" style="justify-content:center">
     <%= link_to "Start a dua list", new_registration_path, class: "btn" %>
     <%= link_to "Find someone's list", root_path(anchor: "find"), class: "btn btn-light" %>

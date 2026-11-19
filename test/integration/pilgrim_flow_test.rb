@@ -220,6 +220,7 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     get about_path
     assert_response :success
     assert_select "h1", "About Tawaf Duas"
+    assert_select "a.star-home[href='/']"
     assert_select ".about-list li", /Google Forms/
   end
 

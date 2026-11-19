@@ -1,0 +1,16 @@
+<% content_for :title, "Your account" %>
+<% content_for :container_class, "narrow" %>
+<h1>Your account</h1>
+<div class="card">
+  <%= form_with model: @user, url: account_path, method: :patch do |f| %>
+    <%= render "shared/errors", record: @user %>
+    <div class="field"><%= f.label :name, "Your name" %><%= f.text_field :name, required: true, autocomplete: "name" %></div>
+    <div class="field">
+      <%= f.label :phone, "Phone number (optional)" %>
+      <%= f.telephone_field :phone, autocomplete: "tel", placeholder: "+1 312 555 0100" %>
+      <div class="hint">Lets people find your list from the home page by your number. They'll never see the number itself.</div>
+    </div>
+    <div class="field"><label>Email</label><div class="muted"><%= @user.email_address %></div></div>
+    <%= f.submit "Save account", class: "btn btn-block" %>
+  <% end %>
+</div>

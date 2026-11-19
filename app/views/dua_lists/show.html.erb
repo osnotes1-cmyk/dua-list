@@ -5,18 +5,18 @@
 
 <div class="spread">
   <div>
-    <span class="pill pill-gold"><%= @dua_list.trip_label %></span> <%= status_pill(@dua_list) %>
+    <span class="pill pill-copper"><%= @dua_list.trip_label %></span> <%= status_pill(@dua_list) %>
     <h1 style="margin-top:10px"><%= @dua_list.title %></h1>
     <div class="muted small">
-      <%= @dua_list.trip_date&.strftime("%B %-d, %Y") || "No trip date" %> · <%= closes_in_words(@dua_list) %>
+      <%= @dua_list.trip_date&.strftime("%B %-d, %Y") || "No trip date set" %>. <%= closes_in_words(@dua_list) %>
     </div>
   </div>
 </div>
 
 <% if @dua_list.owned_by?(Current.user) && @dua_list.story.blank? %>
   <div class="card flat mt small">
-    ✍️ <strong>Add your story.</strong> Tell people what this trip means to you. It shows at the top of your share page.
-    <%= link_to "Write it →", edit_dua_list_path(@dua_list) %>
+    <strong>Add your story.</strong> Tell people what this trip means to you. It shows at the top of your share page.
+    <%= link_to "Write your story", edit_dua_list_path(@dua_list) %>
   </div>
 <% end %>
 
@@ -24,13 +24,13 @@
   <div class="spread">
     <strong><%= @progress[:done] %> of <%= pluralize(@progress[:total], "dua") %> made</strong>
     <% if @counts.fetch("pending", 0) > 0 %>
-      <%= link_to "Start tawaf mode →", tawaf_dua_list_path(@dua_list), class: "btn btn-gold btn-small" %>
+      <%= link_to "Start tawaf mode", tawaf_dua_list_path(@dua_list), class: "btn btn-copper btn-small" %>
     <% end %>
   </div>
   <div class="progress"><span style="width: <%= @progress[:percent] %>%"></span></div>
 </div>
 
-<div class="card card-gold" data-controller="clipboard">
+<div class="card card-accent" data-controller="clipboard">
   <h3 class="mb-0">Share link</h3>
   <p class="small muted mb-0">Anyone with this link can leave a dua. Only you<%= " and your co-pilgrims" if @dua_list.co_pilgrims.any? %> can read them.</p>
   <div class="share-url">
@@ -62,10 +62,10 @@
 <% if @requests.empty? %>
   <div class="empty">
     <% if @filter == "pending" && @counts.values.sum.zero? %>
-      <div class="big">📭</div>
+      <%= render "shared/star" %>
       <p>No duas yet. Share your link to start collecting them.</p>
     <% elsif @filter == "pending" %>
-      <div class="big">✨</div>
+      <%= render "shared/star" %>
       <p>Alhamdulillah, every dua on this list has been made.</p>
     <% else %>
       <p>Nothing here.</p>
@@ -95,8 +95,7 @@
         </div>
         <span class="small muted">
           <% if req.completed? %>
-            Made <%= time_ago_in_words(req.completed_at) %> ago<%= " by #{req.completed_by.first_name}" if req.completed_by && @dua_list.co_pilgrims.any? %>
-            <%= " · notified" if req.submitter_email.present? || req.submitter_phone.present? %>
+            Made <%= time_ago_in_words(req.completed_at) %> ago<%= " by #{req.completed_by.first_name}" if req.completed_by && @dua_list.co_pilgrims.any? %><%= ", they were notified" if req.submitter_email.present? || req.submitter_phone.present? %>
           <% elsif req.submitter_email.present? || req.submitter_phone.present? %>
             Will be notified
           <% end %>
@@ -106,7 +105,7 @@
   <% end %>
 <% end %>
 
-<hr class="divider">
+<div class="divider"><%= render "shared/star" %></div>
 
 <div class="card flat">
   <h3>Co-pilgrims</h3>

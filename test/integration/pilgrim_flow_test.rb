@@ -137,4 +137,37 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     get share_path(dua_lists(:umrah).slug)
     assert_select ".story", 0
   end
+
+  test "find a list by exact email goes straight to the share page" do
+    get find_path(q: " OSAMA@example.com ")
+    assert_redirected_to share_path(dua_lists(:umrah).slug)
+  end
+
+  test "find a list by phone, however it's typed" do
+    users(:osama).update!(phone: "+1 (312) 555-0100")
+    get find_path(q: "312.555.0100")
+    assert_redirected_to share_path(dua_lists(:umrah).slug)
+  end
+
+  test "find shows a choice when the pilgrim has several open lists" do
+    users(:osama).dua_lists.create!(title: "Hajj 2027", trip_type: "hajj")
+    get find_path(q: "osama@example.com")
+    assert_response :success
+    assert_select ".result", 2
+  end
+
+  test "find ignores closed and unfindable lists and never searches by name" do
+    dua_lists(:umrah).update!(findable: false)
+    get find_path(q: "osama@example.com")
+    assert_select "h1", "No open list found"
+    get find_path(q: "Osama")
+    assert_select "h1", "No open list found"
+  end
+
+  test "pilgrim can add a phone number in account settings" do
+    sign_in users(:osama)
+    patch account_path, params: { user: { name: "Osama S", phone: "312-555-0100" } }
+    assert_redirected_to dua_lists_path
+    assert_equal "3125550100", users(:osama).reload.phone
+  end
 end

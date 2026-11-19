@@ -2,6 +2,8 @@ Rails.application.routes.draw do
   # Accounts
   resource :session, only: %i[new create destroy]
   resource :registration, only: %i[new create]
+  resource :account, only: %i[edit update]
+  get "find" => "finds#show", as: :find
   resources :passwords, param: :token, only: %i[new create edit update]
 
   # Pilgrim's own lists (signed in)

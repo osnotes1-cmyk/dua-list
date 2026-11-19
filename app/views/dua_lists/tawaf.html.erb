@@ -16,16 +16,16 @@
     <% @requests.each do |req| %>
       <div class="tawaf-card" data-tawaf-target="card" data-id="<%= req.id %>"
            data-url="<%= complete_dua_list_dua_request_path(@dua_list, req) %>">
-        <div class="tawaf-name">For <%= req.display_name %></div>
+        <div class="tawaf-name"><%= render "shared/star" %>For <%= req.display_name %></div>
         <div class="tawaf-text" dir="auto"><%= req.body %></div>
       </div>
     <% end %>
 
     <div class="tawaf-done" data-tawaf-target="done">
-      <div class="big">🤲</div>
+      <%= render "shared/star" %>
       <h2>Alhamdulillah</h2>
       <p>You've gone through every dua on this list.</p>
-      <%= link_to "Back to list", dua_list_path(@dua_list), class: "btn btn-gold" %>
+      <%= link_to "Back to list", dua_list_path(@dua_list), class: "btn btn-copper" %>
     </div>
   </div>
 

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
-    <meta name="theme-color" content="#4f7f66">
+    <meta name="theme-color" content="#22372b">
     <meta name="description" content="Collect dua requests from family and friends before Hajj or Umrah — and let them know when you've made them.">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -22,11 +22,12 @@
     <header class="site-header">
       <div class="container">
         <%= link_to root_path, class: "brand" do %>
-          <span class="brand-mark">☾</span> Tawaf Duas
+          <%= render "shared/star" %> Tawaf Duas
         <% end %>
         <nav class="nav">
           <% if authenticated? %>
             <%= link_to "My lists", dua_lists_path %>
+            <%= link_to "Account", edit_account_path %>
             <%= button_to "Sign out", session_path, method: :delete, class: "link-button" %>
           <% elsif !content_for?(:hide_auth_nav) %>
             <%= link_to "Sign in", new_session_path %>

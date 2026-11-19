@@ -67,6 +67,6 @@ class DuaListsController < ApplicationController
   end
 
   def dua_list_params
-    params.expect(dua_list: %i[title trip_type trip_date closes_at max_per_person message story])
+    params.expect(dua_list: %i[title trip_type trip_date closes_at max_per_person message story findable])
   end
 end

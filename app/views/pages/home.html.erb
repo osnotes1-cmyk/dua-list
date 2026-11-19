@@ -1,20 +1,40 @@
-<% content_for :title, "Tawaf Duas — collect dua requests for Hajj & Umrah" %>
-<section class="hero">
-  <div class="arabic-flourish" lang="ar" dir="rtl">ادْعُونِي أَسْتَجِبْ لَكُمْ</div>
+<% content_for :title, "Tawaf Duas — carry your family's duas on Hajj and Umrah" %>
+
+<section class="mihrab">
+  <%= render "shared/star", css: "star-lg" %>
+  <div class="arabic" lang="ar" dir="rtl">ادْعُونِي أَسْتَجِبْ لَكُمْ</div>
   <h1>Carry their duas with you.</h1>
-  <p class="lede">Going for Hajj or Umrah? Share one link, collect every dua your family and friends ask you to make, and let them know the moment you've made theirs.</p>
-  <div class="button-row" style="justify-content:center">
+  <p class="lede">Going for Hajj or Umrah? Share one link, collect every dua your family and friends ask you to make, and let them know when you've made theirs.</p>
+  <div class="button-row">
     <%= link_to "Start a dua list", new_registration_path, class: "btn" %>
     <%= link_to "Sign in", new_session_path, class: "btn btn-light" %>
   </div>
 </section>
 
-<div class="steps">
-  <div class="card flat"><div class="step-num">1</div><h3>Make a list</h3><p class="muted small mb-0">Name your Hajj or Umrah trip and share your story with family and friends.</p></div>
-  <div class="card flat"><div class="step-num">2</div><h3>Share the link</h3><p class="muted small mb-0">Send it on WhatsApp. No app or account needed to submit a dua.</p></div>
-  <div class="card flat"><div class="step-num">3</div><h3>Make each dua</h3><p class="muted small mb-0">In tawaf, sa'i or anywhere in the Haram, see one dua at a time, even with bad signal. Tap done and they get notified.</p></div>
-</div>
+<section class="card card-accent find-card" id="find">
+  <h2>Sending a dua to someone who's going?</h2>
+  <p class="muted mb-0">If they didn't send you a link, enter their email or phone number to find their list.</p>
+  <%= form_with url: find_path, method: :get, class: "find-form" do |f| %>
+    <%= f.search_field :q, placeholder: "Their email or phone number", required: true, autocomplete: "off", "aria-label": "Their email or phone number" %>
+    <%= f.submit "Find their list", class: "btn", name: nil %>
+  <% end %>
+</section>
 
-<div class="card card-gold center">
-  <p class="mb-0"><strong>Private by design.</strong> Only you (and co-pilgrims you add) can read the duas. No ads, no limits.</p>
-</div>
+<div class="divider"><%= render "shared/star" %></div>
+
+<ol class="steps">
+  <li>
+    <span class="step-mark"><%= render "shared/star" %><b>1</b></span>
+    <div><h3>Make your list</h3><p>Add your Hajj or Umrah dates and tell people what this trip means to you.</p></div>
+  </li>
+  <li>
+    <span class="step-mark"><%= render "shared/star" %><b>2</b></span>
+    <div><h3>Share one link</h3><p>Send it on WhatsApp. Family and friends leave a dua without making an account.</p></div>
+  </li>
+  <li>
+    <span class="step-mark"><%= render "shared/star" %><b>3</b></span>
+    <div><h3>Make each dua</h3><p>In tawaf, sa'i or anywhere in the Haram, see one dua at a time, even with no signal. Mark it made and they get an email.</p></div>
+  </li>
+</ol>
+
+<p class="center small muted">Only you, and anyone you add to your list, can read the duas people send.</p>

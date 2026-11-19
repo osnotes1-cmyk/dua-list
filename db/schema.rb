@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_19_174442) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_19_183144) do
   create_table "dua_lists", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "title", null: false
@@ -23,6 +23,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_174442) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "story"
+    t.boolean "findable", default: true, null: false
     t.index ["slug"], name: "index_dua_lists_on_slug", unique: true
     t.index ["user_id"], name: "index_dua_lists_on_user_id"
   end
@@ -69,7 +70,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_174442) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "name"
+    t.string "phone"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
+    t.index ["phone"], name: "index_users_on_phone"
   end
 
   add_foreign_key "dua_lists", "users"

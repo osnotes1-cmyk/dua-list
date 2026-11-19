@@ -1,0 +1,26 @@
+<% content_for :title, "Find a dua list" %>
+<% content_for :container_class, "narrow" %>
+
+<% if @lists.empty? %>
+  <div class="card center">
+    <%= render "shared/star", css: "star" %>
+    <h1>No open list found</h1>
+    <p class="muted">There's no open list for <strong><%= @query %></strong>. They may have used a different email or number, closed their list, or turned off finding it this way. Ask them to send you their link.</p>
+    <%= form_with url: find_path, method: :get, class: "find-form" do |f| %>
+      <%= f.search_field :q, value: @query, required: true, "aria-label": "Their email or phone number" %>
+      <%= f.submit "Search again", class: "btn", name: nil %>
+    <% end %>
+  </div>
+<% else %>
+  <h1>Which trip?</h1>
+  <p class="muted">This person has more than one open list.</p>
+  <% @lists.each do |list| %>
+    <div class="card result">
+      <div>
+        <strong><%= list.user.first_name %>'s <%= list.trip_label %></strong>
+        <div class="small muted"><%= list.trip_date&.strftime("%B %-d, %Y") || list.title %></div>
+      </div>
+      <%= link_to "Send a dua", share_path(list.slug), class: "btn btn-small" %>
+    </div>
+  <% end %>
+<% end %>

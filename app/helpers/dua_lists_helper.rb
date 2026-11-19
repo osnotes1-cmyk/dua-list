@@ -9,7 +9,7 @@ module DuaListsHelper
   end
 
   def closes_in_words(list)
-    return "Open — no closing date" if list.closes_at.nil?
+    return "Open until you close it" if list.closes_at.nil?
     return "Closed #{time_ago_in_words(list.closes_at)} ago" if list.closed?
     "Closes in #{distance_of_time_in_words(Time.current, list.closes_at)}"
   end

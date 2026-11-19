@@ -7,8 +7,9 @@
 <% end %>
 
 <div class="invite">
-  <div class="trip"><%= @dua_list.trip_label %><%= " · #{@dua_list.trip_date.strftime('%B %-d, %Y')}" if @dua_list.trip_date %></div>
-  <h1 style="margin-top:6px">Share a dua with <%= @pilgrim.first_name %></h1>
+  <%= render "shared/star" %>
+  <div class="trip"><%= @dua_list.trip_label %><%= ", #{@dua_list.trip_date.strftime('%B %-d, %Y')}" if @dua_list.trip_date %></div>
+  <h1>Share a dua with <%= @pilgrim.first_name %></h1>
   <% if @dua_list.message.present? %>
     <p class="message" dir="auto">"<%= @dua_list.message %>"</p>
   <% end %>
@@ -16,7 +17,7 @@
 
 <% if @dua_list.story.present? %>
   <article class="card story" data-controller="story">
-    <h2 class="story-title"><%= @pilgrim.first_name %>'s story</h2>
+    <h2 class="story-title"><%= render "shared/star" %><%= @pilgrim.first_name %>'s story</h2>
     <div class="story-body" dir="auto" data-story-target="body"><%= simple_format(@dua_list.story) %></div>
     <button type="button" class="link-button story-toggle" hidden data-story-target="toggle" data-action="story#toggle">Read more</button>
   </article>

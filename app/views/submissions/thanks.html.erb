@@ -2,7 +2,7 @@
 <% content_for :container_class, "narrow" %>
 <% content_for :hide_auth_nav, true %>
 <div class="card center" style="padding:40px 24px">
-  <div style="font-size:3rem">🤲</div>
+  <%= render "shared/star", css: "star-lg" %>
   <h1>JazakAllah khair</h1>
   <p><%= @pilgrim.first_name %> has your dua<%= " and will make it during their #{@dua_list.trip_label}" %>, insha'Allah.</p>
   <% if params[:emailed] == "true" %>

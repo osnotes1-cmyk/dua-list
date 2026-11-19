@@ -36,5 +36,8 @@
       <div class="hint">Counted by email address.</div>
     </div>
   </div>
+  <div class="field">
+    <label class="check"><%= f.check_box :findable %> <span>Let people find this list by my email or phone number<br><span class="hint">They type your exact email or number on the home page. Turn off to share only by link.</span></span></label>
+  </div>
   <%= f.submit dua_list.new_record? ? "Create list" : "Save changes", class: "btn btn-block" %>
 <% end %>

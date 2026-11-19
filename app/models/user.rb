@@ -6,11 +6,20 @@ class User < ApplicationRecord
   has_many :shared_dua_lists, through: :list_memberships, source: :dua_list
 
   normalizes :email_address, with: ->(e) { e.strip.downcase }
+  normalizes :phone, with: ->(p) { p.gsub(/[^\d+]/, "").presence }
 
   validates :name, presence: true, length: { maximum: 60 }
   validates :email_address, presence: true, uniqueness: true,
                             format: { with: URI::MailTo::EMAIL_REGEXP }
   validates :password, length: { minimum: 8, maximum: 72 }, allow_nil: true
+  validates :phone, format: { with: /\A\+?\d{7,15}\z/, message: "should be digits, with country code if outside the US" }, allow_blank: true
+
+  # Matches a phone number however it was typed: compares the last 10 digits.
+  def self.with_phone(raw)
+    digits = raw.to_s.gsub(/\D/, "")
+    return none if digits.length < 7
+    where("phone LIKE ?", "%#{sanitize_sql_like(digits.last(10))}")
+  end
 
   # Lists this user owns or is a co-pilgrim on
   def accessible_dua_lists

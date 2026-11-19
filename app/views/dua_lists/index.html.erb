@@ -6,7 +6,7 @@
 
 <% if @dua_lists.empty? %>
   <div class="card empty">
-    <div class="big">🤲</div>
+    <%= render "shared/star" %>
     <p>You don't have any lists yet.</p>
     <%= link_to "Make your first list", new_dua_list_path, class: "btn" %>
   </div>
@@ -15,10 +15,10 @@
     <% p = list.progress %>
     <%= link_to dua_list_path(list), class: "card list-card" do %>
       <div class="spread">
-        <span class="pill pill-gold"><%= list.trip_label %></span>
+        <span class="pill pill-copper"><%= list.trip_label %></span>
         <%= status_pill(list) %>
       </div>
-      <h3 class="mt-0" style="margin-top:10px"><%= list.title %></h3>
+      <h3><%= list.title %></h3>
       <div class="muted small">
         <%= list.trip_date ? list.trip_date.strftime("%B %-d, %Y") : "No trip date" %>
         <% unless list.owned_by?(Current.user) %> · shared by <%= list.user.first_name %><% end %>

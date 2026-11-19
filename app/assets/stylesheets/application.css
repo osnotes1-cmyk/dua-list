@@ -128,6 +128,13 @@ input[type=date], input[type=datetime-local], input[type=number], select, textar
 }
 input:focus, select:focus, textarea:focus { outline: none; border-color: var(--forest); box-shadow: 3px 3px 0 var(--copper); }
 textarea { min-height: 140px; resize: vertical; }
+.option { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; margin-bottom: 18px; border: 2px solid var(--forest); border-radius: var(--r); background: var(--cream); font-weight: 400; cursor: pointer; }
+.option input[type=checkbox] { margin-top: 3px; width: 20px; height: 20px; accent-color: var(--forest); flex: none; }
+.option strong { display: block; font-weight: 600; }
+.option .hint { display: block; margin-top: 2px; }
+.option-email { display: block; cursor: default; border-color: var(--copper); background: var(--copper-soft); }
+.option-email label { margin-bottom: 8px; }
+.option-email .hint { margin-top: 8px; }
 .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; }
 .check input { margin-top: 4px; width: 19px; height: 19px; accent-color: var(--forest); flex: none; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }

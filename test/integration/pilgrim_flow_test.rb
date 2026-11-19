@@ -296,4 +296,12 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     assert_equal 0, DuaRequest.where(dua_list_id: list_ids).count
     assert_equal 0, JournalEntry.where(user_id: users(:osama).id).count
   end
+
+  test "share page shows the email and anonymous options up front" do
+    get share_path(dua_lists(:umrah).slug)
+    assert_select ".option-email label", /Email me when my dua is made/
+    assert_select ".option-email input[type=email]"
+    assert_select "details input[type=email]", 0
+    assert_select ".option strong", { text: "Send anonymously", count: 2 }
+  end
 end

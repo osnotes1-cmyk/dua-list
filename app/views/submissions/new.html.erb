@@ -46,28 +46,28 @@
         <div class="word-count" data-word-count-target="output">0 / <%= DuaRequest::MAX_WORDS %> words</div>
       </div>
 
-      <div class="field">
-        <%= f.label :submitter_name, "Your name" %>
-        <%= f.text_field :submitter_name, autocomplete: "name", maxlength: 60 %>
-      </div>
-      <div class="field">
-        <label class="check"><%= f.check_box :anonymous %> <span>Keep my name private<br><span class="hint">Your dua will show as "Anonymous".</span></span></label>
+      <div data-controller="anonymous">
+        <label class="option">
+          <%= f.check_box :anonymous, data: { anonymous_target: "toggle", action: "anonymous#update" } %>
+          <span><strong>Send anonymously</strong><span class="hint">Your name won't be shown. <%= @pilgrim.first_name %> will see "Anonymous".</span></span>
+        </label>
+        <div class="field" data-anonymous-target="name">
+          <%= f.label :submitter_name, "Your name" %>
+          <%= f.text_field :submitter_name, autocomplete: "name", maxlength: 60 %>
+        </div>
       </div>
 
-      <details class="optional" <%= "open" if @dua_request.submitter_email.present? || @dua_request.submitter_phone.present? || @dua_request.errors.any? %>>
-        <summary>Get notified when it's made (optional)</summary>
-        <div class="field">
-          <%= f.label :submitter_email, "Email" %>
-          <%= f.email_field :submitter_email, autocomplete: "email" %>
-        </div>
+      <div class="option option-email">
+        <%= f.label :submitter_email, "Email me when my dua is made (optional)" %>
+        <%= f.email_field :submitter_email, autocomplete: "email", placeholder: "you@example.com" %>
+        <span class="hint">You'll get one email when <%= @pilgrim.first_name %> makes your dua. Your email is never shown to anyone, even if you send anonymously.</span>
         <% if WhatsappNotifier.configured? %>
-          <div class="field">
-            <%= f.label :submitter_phone, "WhatsApp number" %>
+          <div class="field mt-0" style="margin-top:12px">
+            <%= f.label :submitter_phone, "Or a WhatsApp message (optional)" %>
             <%= f.telephone_field :submitter_phone, autocomplete: "tel", placeholder: "+1 312 555 0100" %>
           </div>
         <% end %>
-        <p class="hint">Only used to tell you your dua was made. Never shown to anyone.</p>
-      </details>
+      </div>
 
       <p class="hint">By sending, you agree to the <%= link_to "Terms", terms_path %> and <%= link_to "Privacy Policy", privacy_path %>.</p>
       <%= f.submit "Send my dua", class: "btn btn-block" %>
@@ -83,12 +83,15 @@
         <div class="word-count" data-word-count-target="output">0 / <%= Note::MAX_WORDS %> words</div>
         <div class="hint">For example: what to pack, the best time to go to the Haram, or a dua you love.</div>
       </div>
-      <div class="field">
-        <%= f.label :author_name, "Your name" %>
-        <%= f.text_field :author_name, autocomplete: "name", maxlength: 60 %>
-      </div>
-      <div class="field">
-        <label class="check"><%= f.check_box :anonymous %> <span>Keep my name private<br><span class="hint">Your note will show as "Anonymous".</span></span></label>
+      <div data-controller="anonymous">
+        <label class="option">
+          <%= f.check_box :anonymous, data: { anonymous_target: "toggle", action: "anonymous#update" } %>
+          <span><strong>Send anonymously</strong><span class="hint">Your name won't be shown. <%= @pilgrim.first_name %> will see "Anonymous".</span></span>
+        </label>
+        <div class="field" data-anonymous-target="name">
+          <%= f.label :author_name, "Your name" %>
+          <%= f.text_field :author_name, autocomplete: "name", maxlength: 60 %>
+        </div>
       </div>
       <p class="hint">By sending, you agree to the <%= link_to "Terms", terms_path %> and <%= link_to "Privacy Policy", privacy_path %>.</p>
       <%= f.submit "Send my note", class: "btn btn-block" %>

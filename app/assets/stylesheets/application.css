@@ -250,6 +250,7 @@ details.optional summary { cursor: pointer; font-weight: 600; font-size: .93rem;
 .site-footer .container { text-align: center; color: var(--muted); }
 .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-bottom: 10px; }
 .copyright { font-size: .8rem; margin: 0; text-wrap: balance; }
+.footer-links a.footer-support { color: var(--copper-text); font-weight: 600; }
 .site-footer .star { width: 12px; height: 12px; }
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .legal h2 { font-size: 1.1rem; margin-top: 1.6em; }

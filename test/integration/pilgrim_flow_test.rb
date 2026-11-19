@@ -327,6 +327,8 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     assert_select ".support-card .hint", /not a registered charity/
     get share_thanks_path(dua_lists(:umrah).slug)
     assert_select "a[href='https://ko-fi.com/tawafduas']"
+    get root_path
+    assert_select ".footer-links a.footer-support[href='https://ko-fi.com/tawafduas']"
     get share_path(dua_lists(:umrah).slug)
     assert_select "a[href*='ko-fi.com']", 0
   end

@@ -71,6 +71,9 @@
           <%= link_to "Terms", terms_path %>
           <%= link_to "Privacy", privacy_path %>
           <%= link_to "Contact", new_contact_path %>
+          <% unless content_for?(:no_support_link) %>
+            <%= link_to "Support on Ko-fi", "https://ko-fi.com/tawafduas", class: "footer-support", target: "_blank", rel: "noopener" %>
+          <% end %>
         </nav>
         <p class="copyright"><%= render "shared/star" %> © <%= Date.current.year %> Osama Syed. Tawaf Duas™ and its design are the property of Osama Syed. All rights reserved.</p>
       </div>

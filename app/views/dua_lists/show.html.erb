@@ -30,6 +30,17 @@
   <div class="progress"><span style="width: <%= @progress[:percent] %>%"></span></div>
 </div>
 
+<details class="card flat offline-tip" <%= "open" if @progress[:done].zero? %>>
+  <summary><%= render "shared/star" %> Tawaf mode works without signal</summary>
+  <p class="small">Signal inside the Haram is often weak, so tawaf mode keeps working offline. Duas you mark as made are saved on your phone and sync, and people get their emails, once you're back online.</p>
+  <p class="small mb-0"><strong>Before you go into the Haram:</strong></p>
+  <ol class="small">
+    <li><strong>Add this site to your home screen.</strong> On iPhone: Safari, Share, Add to Home Screen. On Android: Chrome menu, Add to Home screen. This keeps your saved duas from being cleared.</li>
+    <li><strong>Open tawaf mode once on Wi-Fi</strong> right before you leave, so it has the newest duas.</li>
+    <li><strong>Try it once now:</strong> open tawaf mode, turn on airplane mode, mark a dua, then turn airplane mode off and watch it sync.</li>
+  </ol>
+</details>
+
 <div class="card card-accent" data-controller="clipboard">
   <h3 class="mb-0">Share link</h3>
   <p class="small muted mb-0">Anyone with this link can leave a dua. Only you<%= " and your co-pilgrims" if @dua_list.co_pilgrims.any? %> can read them.</p>

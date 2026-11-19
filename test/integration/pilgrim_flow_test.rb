@@ -30,6 +30,7 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     get dua_list_path(list)
     assert_select ".dua-body", /son's health/
 
+    assert_select ".offline-tip summary", /works without signal/
     req = list.dua_requests.last
     assert_enqueued_emails 1 do
       patch complete_dua_list_dua_request_path(list, req)

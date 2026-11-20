@@ -360,6 +360,7 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
     end
     assert_select "#tawaf", text: /Yemeni Corner/
     assert_select "#madinah", text: /Rawdah/
+    assert_select ".guide-body[data-controller=guide-nav] .guide-jump a[data-guide-nav-target=link]", 7
 
     sign_in users(:osama)
     get tawaf_dua_list_path(dua_lists(:umrah))

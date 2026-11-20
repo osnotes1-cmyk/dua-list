@@ -9,16 +9,18 @@
     <p class="muted guide-lede">Only a few duas are tied to set moments. Everything else is open: make dua in your own words, in any language, and carry the duas people asked you to make.</p>
   </div>
 
-  <nav class="guide-jump" aria-label="Jump to">
-    <a href="#ihram">Ihram</a>
-    <a href="#tawaf">Tawaf</a>
-    <a href="#after-tawaf">After tawaf</a>
-    <a href="#sai">Sa'i</a>
-    <a href="#arafah">Arafah</a>
-    <a href="#home">Heading home</a>
-    <a href="#madinah">Madinah</a>
+  <div class="guide-body" data-controller="guide-nav">
+  <nav class="guide-jump" aria-label="Sections" data-guide-nav-target="nav">
+    <a href="#ihram" data-guide-nav-target="link">Ihram</a>
+    <a href="#tawaf" data-guide-nav-target="link">Tawaf</a>
+    <a href="#after-tawaf" data-guide-nav-target="link">After tawaf</a>
+    <a href="#sai" data-guide-nav-target="link">Sa'i</a>
+    <a href="#arafah" data-guide-nav-target="link">Arafah</a>
+    <a href="#home" data-guide-nav-target="link">Heading home</a>
+    <a href="#madinah" data-guide-nav-target="link">Madinah</a>
   </nav>
 
+  <div class="guide-sections">
   <div class="card guide-section" id="ihram">
     <h2>Entering ihram</h2>
     <%= render "pages/guide_dua",
@@ -176,6 +178,9 @@
           translit: "As-salāmu ʿalayka yā Rasūla-llāh. As-salāmu ʿalayka yā Abā Bakr. As-salāmu ʿalayka yā ʿUmar.",
           english: "Peace be upon you, O Messenger of Allah. Peace be upon you, O Abu Bakr. Peace be upon you, O Umar.",
           source: "From the practice of Ibn ʿUmar: al-Bayhaqi, al-Sunan al-Kubra 10271; Muwatta Malik" %>
+  </div>
+
+  </div>
   </div>
 
   <p class="muted small center guide-note">This page works without signal once you've opened it. For questions about the rites themselves, ask a scholar you trust.</p>

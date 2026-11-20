@@ -1,0 +1,182 @@
+<% content_for :title, "Duas for Umrah, Hajj and Madinah" %>
+<% content_for :og_title, "Duas for Umrah, Hajj and Madinah" %>
+<% content_for :og_description, "The duas for ihram, tawaf, sa'i, Arafah and the Rawdah, in Arabic, transliteration and English, with sources. Works offline." %>
+
+<section class="guide">
+  <div class="center">
+    <%= render "shared/star", css: "star-lg" %>
+    <h1>Duas for Umrah, Hajj and Madinah</h1>
+    <p class="muted guide-lede">Only a few duas are tied to set moments. Everything else is open: make dua in your own words, in any language, and carry the duas people asked you to make.</p>
+  </div>
+
+  <nav class="guide-jump" aria-label="Jump to">
+    <a href="#ihram">Ihram</a>
+    <a href="#tawaf">Tawaf</a>
+    <a href="#after-tawaf">After tawaf</a>
+    <a href="#sai">Sa'i</a>
+    <a href="#arafah">Arafah</a>
+    <a href="#home">Heading home</a>
+    <a href="#madinah">Madinah</a>
+  </nav>
+
+  <div class="card guide-section" id="ihram">
+    <h2>Entering ihram</h2>
+    <%= render "pages/guide_dua",
+          label: "Intention for Umrah",
+          when_said: "Said once, as you enter ihram at the miqat.",
+          arabic: "لَبَّيْكَ اللَّهُمَّ عُمْرَةً",
+          translit: "Labbayk Allāhumma ʿumrah.",
+          english: "Here I am, O Allah, for Umrah.",
+          source: "Sahih Muslim 1251" %>
+    <%= render "pages/guide_dua",
+          label: "Intention for Hajj",
+          when_said: "For Hajj, said instead of the one above.",
+          arabic: "لَبَّيْكَ اللَّهُمَّ حَجًّا",
+          translit: "Labbayk Allāhumma ḥajjan.",
+          english: "Here I am, O Allah, for Hajj.",
+          source: "Sahih Muslim 1251" %>
+    <%= render "pages/guide_dua",
+          label: "If something might stop you (optional)",
+          when_said: "For anyone worried that illness or another obstacle could keep them from finishing. Added after the intention.",
+          arabic: "اللَّهُمَّ مَحِلِّي حَيْثُ حَبَسْتَنِي",
+          translit: "Allāhumma maḥillī ḥaythu ḥabastanī.",
+          english: "O Allah, I will leave ihram wherever You stop me.",
+          source: "Sahih al-Bukhari 5089, Sahih Muslim 1207" %>
+    <%= render "pages/guide_dua",
+          label: "The talbiyah",
+          when_said: "Said often from entering ihram until you begin tawaf.",
+          arabic: "لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",
+          translit: "Labbayk Allāhumma labbayk, labbayka lā sharīka laka labbayk, inna-l-ḥamda wa-n-niʿmata laka wa-l-mulk, lā sharīka lak.",
+          english: "Here I am, O Allah, here I am. Here I am, You have no partner, here I am. All praise and blessings are Yours, and all dominion. You have no partner.",
+          source: "Sahih al-Bukhari 1549, Sahih Muslim 1184" %>
+    <%= render "pages/guide_dua",
+          label: "Entering Masjid al-Haram",
+          when_said: "Step in with your right foot.",
+          arabic: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+          translit: "Allāhumma-ftaḥ lī abwāba raḥmatik.",
+          english: "O Allah, open the doors of Your mercy for me.",
+          source: "Sahih Muslim 713" %>
+  </div>
+
+  <div class="card guide-section" id="tawaf">
+    <h2>Tawaf</h2>
+    <%= render "pages/guide_dua",
+          label: "At the Black Stone",
+          when_said: "At the start of each of the seven rounds. Touch or kiss it if you can reach it easily; otherwise raise your right hand toward it.",
+          arabic: "بِسْمِ اللَّهِ، وَاللَّهُ أَكْبَرُ",
+          translit: "Bismillāh, wa-llāhu akbar.",
+          english: "In the name of Allah, and Allah is the Greatest.",
+          source: "Allāhu akbar: Sahih al-Bukhari 1613. Bismillāh: reported from Ibn ʿUmar (al-Bayhaqi)." %>
+    <%= render "pages/guide_dua",
+          label: "At the start of tawaf (optional addition)",
+          when_said: "Some add this after the takbir at the start of the first round.",
+          arabic: "اللَّهُمَّ إِيمَانًا بِكَ، وَتَصْدِيقًا بِكِتَابِكَ، وَوَفَاءً بِعَهْدِكَ، وَاتِّبَاعًا لِسُنَّةِ نَبِيِّكَ مُحَمَّدٍ ﷺ",
+          translit: "Allāhumma īmānan bik, wa taṣdīqan bi-kitābik, wa wafā'an bi-ʿahdik, wattibāʿan li-sunnati nabiyyika Muḥammad ﷺ.",
+          english: "O Allah, out of faith in You, belief in Your Book, keeping my promise to You, and following the way of Your Prophet Muhammad ﷺ.",
+          source: "Reported from ʿAli and Ibn ʿUmar (al-Tabarani, al-Bayhaqi). Its chain is considered weak, so it's optional." %>
+    <%= render "pages/guide_dua",
+          label: "Dhikr during the rounds",
+          when_said: "There is no set dua for each round. Use this, recite Qur'an, and make your own duas and the duas on your list.",
+          arabic: "سُبْحَانَ اللَّهِ، وَالْحَمْدُ لِلَّهِ، وَلَا إِلَهَ إِلَّا اللَّهُ، وَاللَّهُ أَكْبَرُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+          translit: "Subḥāna-llāh, wa-l-ḥamdu li-llāh, wa lā ilāha illa-llāh, wa-llāhu akbar, wa lā ḥawla wa lā quwwata illā bi-llāh.",
+          english: "Glory be to Allah. All praise is for Allah. There is no god but Allah. Allah is the Greatest. There is no power and no strength except through Allah.",
+          source: "Sahih Muslim 2137, Sahih Muslim 2704" %>
+    <%= render "pages/guide_dua",
+          label: "Between the Yemeni Corner and the Black Stone",
+          when_said: "On the last stretch of each round.",
+          arabic: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+          translit: "Rabbanā ātinā fi-d-dunyā ḥasanatan wa fi-l-ākhirati ḥasanatan wa qinā ʿadhāba-n-nār.",
+          english: "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+          source: "Qur'an 2:201. Sunan Abi Dawud 1892" %>
+  </div>
+
+  <div class="card guide-section" id="after-tawaf">
+    <h2>After tawaf</h2>
+    <%= render "pages/guide_dua",
+          label: "Going to Maqam Ibrahim",
+          when_said: "Recite it, then pray two rak'ahs behind the Maqam, or anywhere in the mosque if it's crowded. The Prophet ﷺ recited Surah al-Kafirun and Surah al-Ikhlas in them.",
+          arabic: "وَاتَّخِذُوا مِن مَّقَامِ إِبْرَاهِيمَ مُصَلًّى",
+          translit: "Wattakhidhū min maqāmi Ibrāhīma muṣallā.",
+          english: "And take the station of Ibrahim as a place of prayer.",
+          source: "Qur'an 2:125. Sahih Muslim 1218" %>
+    <%= render "pages/guide_dua",
+          label: "Drinking Zamzam",
+          when_said: "\"Zamzam is for whatever it is drunk for\" (Sunan Ibn Majah 3062), so ask for what you need. Ibn ʿAbbas would say this.",
+          arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا وَاسِعًا، وَشِفَاءً مِنْ كُلِّ دَاءٍ",
+          translit: "Allāhumma innī as'aluka ʿilman nāfiʿā, wa rizqan wāsiʿā, wa shifā'an min kulli dā'.",
+          english: "O Allah, I ask You for knowledge that benefits, provision that is plentiful, and healing from every illness.",
+          source: "Reported from Ibn ʿAbbas (al-Daraqutni)" %>
+  </div>
+
+  <div class="card guide-section" id="sai">
+    <h2>Sa'i between Safa and Marwah</h2>
+    <%= render "pages/guide_dua",
+          label: "Approaching Safa",
+          when_said: "Only once, at the very start of sa'i. The Prophet ﷺ recited the opening of this verse, then said: \"I begin with what Allah began with.\"",
+          arabic: "إِنَّ الصَّفَا وَالْمَرْوَةَ مِن شَعَائِرِ اللَّهِ ۖ فَمَنْ حَجَّ الْبَيْتَ أَوِ اعْتَمَرَ فَلَا جُنَاحَ عَلَيْهِ أَن يَطَّوَّفَ بِهِمَا ۚ وَمَن تَطَوَّعَ خَيْرًا فَإِنَّ اللَّهَ شَاكِرٌ عَلِيمٌ",
+          translit: "Inna-ṣ-Ṣafā wa-l-Marwata min shaʿā'iri-llāh, fa-man ḥajja-l-bayta awiʿtamara fa-lā junāḥa ʿalayhi an yaṭṭawwafa bihimā, wa man taṭawwaʿa khayran fa-inna-llāha shākirun ʿalīm.",
+          english: "Safa and Marwah are among the signs of Allah. So whoever performs Hajj or Umrah to the House is not at fault for walking between them. And whoever does good of their own accord, Allah appreciates it and knows it.",
+          source: "Qur'an 2:158. Sahih Muslim 1218" %>
+    <%= render "pages/guide_dua",
+          label: "On Safa and on Marwah",
+          when_said: "Face the Ka'bah and say Allāhu akbar three times, then this. Say it three times, making your own dua in between. Repeat on Marwah.",
+          arabic: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ، أَنْجَزَ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
+          translit: "Lā ilāha illa-llāhu waḥdahu lā sharīka lah, lahu-l-mulku wa lahu-l-ḥamdu wa huwa ʿalā kulli shay'in qadīr. Lā ilāha illa-llāhu waḥdah, anjaza waʿdah, wa naṣara ʿabdah, wa hazama-l-aḥzāba waḥdah.",
+          english: "There is no god but Allah alone, with no partner. His is the dominion and His is the praise, and He has power over all things. There is no god but Allah alone. He kept His promise, gave victory to His servant, and defeated the allied forces alone.",
+          source: "Sahih Muslim 1218" %>
+    <div class="guide-open">
+      <%= render "shared/star" %>
+      <p><strong>Walking between them</strong> there is no set dua. Keep making your own duas and the duas on your list.</p>
+    </div>
+  </div>
+
+  <div class="card guide-section" id="arafah">
+    <h2>The Day of Arafah <span class="guide-tag">Hajj</span></h2>
+    <%= render "pages/guide_dua",
+          label: "The best dua",
+          when_said: "\"The best dua is the dua of the Day of Arafah, and the best thing I and the prophets before me have said is…\" Say it often, and spend the day in your own duas and the duas on your list.",
+          arabic: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+          translit: "Lā ilāha illa-llāhu waḥdahu lā sharīka lah, lahu-l-mulku wa lahu-l-ḥamdu wa huwa ʿalā kulli shay'in qadīr.",
+          english: "There is no god but Allah alone, with no partner. His is the dominion and His is the praise, and He has power over all things.",
+          source: "Jami' al-Tirmidhi 3585" %>
+  </div>
+
+  <div class="card guide-section" id="home">
+    <h2>Farewell and heading home</h2>
+    <div class="guide-open">
+      <%= render "shared/star" %>
+      <p><strong>The farewell tawaf</strong> has no set dua of its own. Make your duas the same way as in any tawaf.</p>
+    </div>
+    <%= render "pages/guide_dua",
+          label: "On the way home",
+          when_said: "The Prophet ﷺ said this when returning from Hajj or Umrah: Allāhu akbar three times at each rise, then the dhikr from Safa, then this.",
+          arabic: "آيِبُونَ تَائِبُونَ عَابِدُونَ سَاجِدُونَ لِرَبِّنَا حَامِدُونَ، صَدَقَ اللَّهُ وَعْدَهُ، وَنَصَرَ عَبْدَهُ، وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
+          translit: "Āyibūna tā'ibūna ʿābidūna sājidūna li-rabbinā ḥāmidūn. Ṣadaqa-llāhu waʿdah, wa naṣara ʿabdah, wa hazama-l-aḥzāba waḥdah.",
+          english: "We return, repenting, worshipping, bowing down to our Lord, and praising Him. Allah kept His promise, gave victory to His servant, and defeated the allied forces alone.",
+          source: "Sahih al-Bukhari 1797" %>
+  </div>
+
+  <div class="card guide-section" id="madinah">
+    <h2>In Madinah</h2>
+    <%= render "pages/guide_dua",
+          label: "Entering Masjid an-Nabawi",
+          when_said: "The same dua as for any mosque.",
+          arabic: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+          translit: "Allāhumma-ftaḥ lī abwāba raḥmatik.",
+          english: "O Allah, open the doors of Your mercy for me.",
+          source: "Sahih Muslim 713" %>
+    <div class="guide-open">
+      <%= render "shared/star" %>
+      <p><strong>In the Rawdah.</strong> "What is between my house and my pulpit is a garden from the gardens of Paradise." There is no set dua here. Pray two rak'ahs if you can, and make your own duas and the duas on your list. Visits usually need a time slot booked ahead in the Nusuk app. <span class="guide-source">Sahih al-Bukhari 1196</span></p>
+    </div>
+    <%= render "pages/guide_dua",
+          label: "Greeting the Prophet ﷺ and his two companions",
+          when_said: "At the graves, said with calm and respect, then move on so others can come forward.",
+          arabic: "السَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ ۞ السَّلَامُ عَلَيْكَ يَا أَبَا بَكْرٍ ۞ السَّلَامُ عَلَيْكَ يَا عُمَرُ",
+          translit: "As-salāmu ʿalayka yā Rasūla-llāh. As-salāmu ʿalayka yā Abā Bakr. As-salāmu ʿalayka yā ʿUmar.",
+          english: "Peace be upon you, O Messenger of Allah. Peace be upon you, O Abu Bakr. Peace be upon you, O Umar.",
+          source: "From the practice of Ibn ʿUmar: al-Bayhaqi, al-Sunan al-Kubra 10271; Muwatta Malik" %>
+  </div>
+
+  <p class="muted small center guide-note">This page works without signal once you've opened it. For questions about the rites themselves, ask a scholar you trust.</p>
+</section>

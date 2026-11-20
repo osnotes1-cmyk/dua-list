@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   resource :account, only: %i[edit update destroy]
   get "find" => "finds#show", as: :find
   get "about" => "pages#about", as: :about
+  get "guide" => "pages#guide", as: :guide
   # Shareable home page address (always shows the landing page, even when signed in)
   get "welcome" => "pages#home", as: :welcome
   get "terms" => "pages#terms", as: :terms

@@ -1,4 +1,10 @@
 @font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("noto-naskh-arabic-400.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
   font-family: "Poppins";
   src: url("poppins-latin-400-normal.woff2") format("woff2");
   font-weight: 400; font-style: normal; font-display: swap;
@@ -42,7 +48,7 @@
   --hard-shadow: 4px 4px 0 var(--forest);
   --r-lg: 18px;
   --r: 12px;
-  --font: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, "Noto Naskh Arabic", "Geeza Pro", sans-serif;
+  --font: "Poppins", "Noto Naskh Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, "Geeza Pro", sans-serif;
   --lattice: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='none' stroke='%2322372b' stroke-opacity='0.13' stroke-width='1.2'><path d='M32.00 15.00 L36.98 19.98 L44.02 19.98 L44.02 27.02 L49.00 32.00 L44.02 36.98 L44.02 44.02 L36.98 44.02 L32.00 49.00 L27.02 44.02 L19.98 44.02 L19.98 36.98 L15.00 32.00 L19.98 27.02 L19.98 19.98 L27.02 19.98Z'/><path d='M0.00 -17.00 L4.98 -12.02 L12.02 -12.02 L12.02 -4.98 L17.00 0.00 L12.02 4.98 L12.02 12.02 L4.98 12.02 L0.00 17.00 L-4.98 12.02 L-12.02 12.02 L-12.02 4.98 L-17.00 0.00 L-12.02 -4.98 L-12.02 -12.02 L-4.98 -12.02Z'/><path d='M0.00 47.00 L4.98 51.98 L12.02 51.98 L12.02 59.02 L17.00 64.00 L12.02 68.98 L12.02 76.02 L4.98 76.02 L0.00 81.00 L-4.98 76.02 L-12.02 76.02 L-12.02 68.98 L-17.00 64.00 L-12.02 59.02 L-12.02 51.98 L-4.98 51.98Z'/><path d='M64.00 -17.00 L68.98 -12.02 L76.02 -12.02 L76.02 -4.98 L81.00 0.00 L76.02 4.98 L76.02 12.02 L68.98 12.02 L64.00 17.00 L59.02 12.02 L51.98 12.02 L51.98 4.98 L47.00 0.00 L51.98 -4.98 L51.98 -12.02 L59.02 -12.02Z'/><path d='M64.00 47.00 L68.98 51.98 L76.02 51.98 L76.02 59.02 L81.00 64.00 L76.02 68.98 L76.02 76.02 L68.98 76.02 L64.00 81.00 L59.02 76.02 L51.98 76.02 L51.98 68.98 L47.00 64.00 L51.98 59.02 L51.98 51.98 L59.02 51.98Z'/><path d='M32.0 15.0V0M32.0 49.0V64M15.0 32.0H0M49.0 32.0H64'/></g></svg>");
   --lattice-dark: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g fill='none' stroke='%23f4efe6' stroke-opacity='0.08' stroke-width='1.2'><path d='M32.00 15.00 L36.98 19.98 L44.02 19.98 L44.02 27.02 L49.00 32.00 L44.02 36.98 L44.02 44.02 L36.98 44.02 L32.00 49.00 L27.02 44.02 L19.98 44.02 L19.98 36.98 L15.00 32.00 L19.98 27.02 L19.98 19.98 L27.02 19.98Z'/><path d='M0.00 -17.00 L4.98 -12.02 L12.02 -12.02 L12.02 -4.98 L17.00 0.00 L12.02 4.98 L12.02 12.02 L4.98 12.02 L0.00 17.00 L-4.98 12.02 L-12.02 12.02 L-12.02 4.98 L-17.00 0.00 L-12.02 -4.98 L-12.02 -12.02 L-4.98 -12.02Z'/><path d='M0.00 47.00 L4.98 51.98 L12.02 51.98 L12.02 59.02 L17.00 64.00 L12.02 68.98 L12.02 76.02 L4.98 76.02 L0.00 81.00 L-4.98 76.02 L-12.02 76.02 L-12.02 68.98 L-17.00 64.00 L-12.02 59.02 L-12.02 51.98 L-4.98 51.98Z'/><path d='M64.00 -17.00 L68.98 -12.02 L76.02 -12.02 L76.02 -4.98 L81.00 0.00 L76.02 4.98 L76.02 12.02 L68.98 12.02 L64.00 17.00 L59.02 12.02 L51.98 12.02 L51.98 4.98 L47.00 0.00 L51.98 -4.98 L51.98 -12.02 L59.02 -12.02Z'/><path d='M64.00 47.00 L68.98 51.98 L76.02 51.98 L76.02 59.02 L81.00 64.00 L76.02 68.98 L76.02 76.02 L68.98 76.02 L64.00 81.00 L59.02 76.02 L51.98 76.02 L51.98 68.98 L47.00 64.00 L51.98 59.02 L51.98 51.98 L59.02 51.98Z'/><path d='M32.0 15.0V0M32.0 49.0V64M15.0 32.0H0M49.0 32.0H64'/></g></svg>");
 }
@@ -295,3 +301,29 @@ body.tawaf-body main { padding: 0; }
 .textsize { background: none; border: 1.5px solid rgba(244, 239, 230, .5); color: inherit; border-radius: 8px; padding: 4px 10px; font-size: .85rem; cursor: pointer; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* Duas guide */
+.guide { max-width: 720px; margin: 0 auto; }
+.guide h1 { margin-bottom: .3em; }
+.guide-lede { max-width: 56ch; margin: 0 auto 1.2rem; }
+.guide-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 1.4rem; }
+.guide-jump a { padding: 6px 12px; border: 2px solid var(--forest); border-radius: 999px; background: var(--paper); color: var(--forest); font-size: .88rem; font-weight: 600; text-decoration: none; }
+.guide-jump a:hover { background: var(--forest); color: var(--cream); }
+.guide-section { scroll-margin-top: 16px; }
+.guide-section h2 { display: flex; align-items: center; gap: .5rem; margin-top: 0; }
+.guide-tag { font-size: .72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--copper); color: var(--paper); }
+.guide-dua { padding: 1rem 0; border-top: 1px solid rgba(34, 55, 43, .15); }
+.guide-section h2 + .guide-dua { border-top: 0; padding-top: .2rem; }
+.guide-dua h3 { font-size: 1rem; margin: 0 0 .2em; }
+.guide-when { font-size: .88rem; color: var(--sage); margin: 0 0 .7em; }
+.guide-ar { font-family: "Noto Naskh Arabic", "Geeza Pro", serif; font-size: 1.55rem; line-height: 2.1; text-align: right; margin: 0 0 .5em; color: var(--forest); }
+.guide-tr { font-style: italic; margin: 0 0 .4em; }
+.guide-en { margin: 0 0 .4em; }
+.guide-source { font-size: .78rem; color: var(--copper-text); margin: 0; }
+.guide-open { display: flex; gap: .6rem; align-items: flex-start; padding: .9rem 1rem; margin: .4rem 0; background: var(--cream); border-radius: var(--r); }
+.guide-open p { margin: 0; font-size: .95rem; }
+.guide-open .guide-source { display: block; margin-top: .3em; }
+.guide-open svg { flex: none; width: 18px; height: 18px; margin-top: 4px; }
+.guide-note { margin-top: 1.5rem; }
+.tawaf-guide-link { text-align: center; margin-top: 6px; font-size: .85rem; }
+.tawaf-guide-link a { color: var(--cream); opacity: .85; }

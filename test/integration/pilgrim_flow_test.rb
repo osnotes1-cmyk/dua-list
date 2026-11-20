@@ -349,4 +349,25 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
   ensure
     ENV.delete("CANONICAL_HOST")
   end
+
+  test "the duas guide is public, sourced, and linked from tawaf mode" do
+    get guide_path
+    assert_response :success
+    assert_select "h1", "Duas for Umrah, Hajj and Madinah"
+    assert_select ".guide-ar[lang=ar][dir=rtl]", minimum: 10
+    assert_select ".guide-dua" do |duas|
+      duas.each { |d| assert_select d, ".guide-source", 1 }
+    end
+    assert_select "#tawaf", text: /Yemeni Corner/
+    assert_select "#madinah", text: /Rawdah/
+
+    sign_in users(:osama)
+    get tawaf_dua_list_path(dua_lists(:umrah))
+    assert_select ".tawaf-guide-link a[href=?]", guide_path(anchor: "tawaf")
+  end
+
+  test "the service worker keeps the guide available offline" do
+    get pwa_service_worker_path(format: :js)
+    assert_includes response.body, 'c.add("/guide")'
+  end
 end

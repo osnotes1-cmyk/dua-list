@@ -3,7 +3,11 @@
 // Assets (CSS/JS): use the saved copy, they're fingerprinted.
 const CACHE = "dua-list-v1"
 
-self.addEventListener("install", () => self.skipWaiting())
+self.addEventListener("install", (event) => {
+  self.skipWaiting()
+  // Save the duas guide up front so it opens in the Haram without signal
+  event.waitUntil(caches.open(CACHE).then(c => c.add("/guide")).catch(() => {}))
+})
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -30,8 +34,8 @@ self.addEventListener("fetch", (event) => {
     return
   }
 
-  // Only cache the signed-in pilgrim pages that matter offline
-  if (req.mode === "navigate" && url.pathname.startsWith("/lists")) {
+  // Only cache the pilgrim pages that matter offline: lists, tawaf mode, the duas guide
+  if (req.mode === "navigate" && (url.pathname.startsWith("/lists") || url.pathname === "/guide")) {
     event.respondWith(
       fetch(req).then(res => {
         if (res.ok) {

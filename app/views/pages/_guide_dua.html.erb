@@ -1,0 +1,8 @@
+<div class="guide-dua">
+  <h3><%= label %></h3>
+  <% if local_assigns[:when_said].present? %><p class="guide-when"><%= when_said %></p><% end %>
+  <p class="guide-ar" lang="ar" dir="rtl"><%= arabic %></p>
+  <p class="guide-tr"><%= translit %></p>
+  <p class="guide-en"><%= english %></p>
+  <p class="guide-source"><%= source %></p>
+</div>

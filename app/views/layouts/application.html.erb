@@ -42,9 +42,11 @@
           <% if authenticated? %>
             <%= link_to "My lists", dua_lists_path %>
             <%= link_to "Journal", journal_entries_path %>
+            <%= link_to "Guide", guide_path %>
             <%= link_to "About", about_path %>
             <%= link_to "Account", edit_account_path %>
           <% else %>
+            <%= link_to "Guide", guide_path %>
             <%= link_to "About", about_path %>
             <% unless content_for?(:hide_auth_nav) %>
               <%= link_to "Sign in", new_session_path %>
@@ -68,6 +70,7 @@
       <div class="container">
         <nav class="footer-links" aria-label="Footer">
           <%= link_to "Find someone's list", root_path(anchor: "find") %>
+          <%= link_to "Duas for Umrah & Hajj", guide_path %>
           <%= link_to "Terms", terms_path %>
           <%= link_to "Privacy", privacy_path %>
           <%= link_to "Contact", new_contact_path %>

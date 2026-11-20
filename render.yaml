@@ -37,3 +37,5 @@ services:
         value: tawafduas@proton.me     # contact form messages go here
       - key: MAIL_BCC
         value: ossyed21+tawafduas@gmail.com   # archive copy, filtered into a Gmail label
+      - key: ADMIN_EMAILS
+        value: ossyed21@gmail.com     # accounts that can open /stats (comma-separated)

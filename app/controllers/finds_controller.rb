@@ -8,6 +8,7 @@ class FindsController < ApplicationController
   def show
     @query = params[:q].to_s.strip
     return redirect_to(root_path(anchor: "find")) if @query.blank?
+    UsageCount.bump!("find_search")
 
     pilgrims = @query.include?("@") ? User.where(email_address: @query.downcase) : User.with_phone(@query)
     @lists = DuaList.where(user: pilgrims, findable: true)

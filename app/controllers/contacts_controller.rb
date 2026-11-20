@@ -4,7 +4,7 @@ class ContactsController < ApplicationController
   rate_limit to: 5, within: 10.minutes, only: :create,
              with: -> { redirect_to new_contact_path, alert: "Too many messages. Try again in a few minutes." }
 
-  TOPICS = [ "General question", "Privacy or data request", "Report a problem" ].freeze
+  TOPICS = [ "General question", "Trouble signing in", "Privacy or data request", "Report a problem" ].freeze
 
   def new
     @contact = default_contact

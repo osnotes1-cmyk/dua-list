@@ -10,6 +10,8 @@ class DuaList < ApplicationRecord
   has_many :list_memberships, dependent: :destroy
   has_many :co_pilgrims, through: :list_memberships, source: :user
 
+  after_create_commit { UsageCount.bump!("list_created") }
+
   normalizes :title, with: ->(t) { t.strip }
 
   validates :title, presence: true, length: { maximum: 80 }

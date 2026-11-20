@@ -7,3 +7,4 @@
     <%= form.submit "Email me a reset link", class: "btn btn-block" %>
   <% end %>
 </div>
+<p class="center small muted">The link works for 15 minutes. Check your spam folder if it doesn't arrive.<br>Not sure which email you used? <%= link_to "Contact us", new_contact_path(topic: "Trouble signing in") %>.</p>

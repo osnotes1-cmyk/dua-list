@@ -4,6 +4,8 @@ class Note < ApplicationRecord
 
   belongs_to :dua_list
 
+  after_create_commit { UsageCount.bump!("note_received") }
+
   normalizes :author_name, with: ->(n) { n.strip.presence }
   normalizes :body,        with: ->(b) { b.strip }
 

@@ -6,6 +6,8 @@ class DuaRequest < ApplicationRecord
 
   enum :status, { pending: 0, completed: 1, hidden: 2 }
 
+  after_create_commit :count_usage
+
   normalizes :submitter_email, with: ->(e) { e.strip.downcase.presence }
   normalizes :submitter_name,  with: ->(n) { n.strip.presence }
   normalizes :submitter_phone, with: ->(p) { p.gsub(/[^\d+]/, "").presence }
@@ -31,6 +33,7 @@ class DuaRequest < ApplicationRecord
   def complete!(by: nil)
     return if completed?
     update!(status: :completed, completed_at: Time.current, completed_by: by)
+    UsageCount.bump!("dua_made")
     if submitter_email.present?
       DuaMailer.completed(self).deliver_later
       if ENV["MAIL_BCC"].present?
@@ -48,6 +51,12 @@ class DuaRequest < ApplicationRecord
   end
 
   private
+
+  def count_usage
+    UsageCount.bump!("dua_received")
+    UsageCount.bump!("dua_received_anonymous") if anonymous?
+    UsageCount.bump!("dua_asked_to_be_told") if submitter_email.present? || submitter_phone.present?
+  end
 
   def body_word_limit
     errors.add(:body, "must be #{MAX_WORDS} words or fewer") if word_count > MAX_WORDS

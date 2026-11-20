@@ -339,3 +339,19 @@ body.tawaf-body main { padding: 0; }
 .tawaf-guide-link { text-align: center; margin-top: 6px; font-size: .85rem; }
 .tawaf-guide-link a { color: var(--cream); opacity: .85; }
 @media (prefers-reduced-motion: no-preference) { html:has(.guide) { scroll-behavior: smooth; } }
+
+/* Owner stats */
+.stats h1 { margin-bottom: .2em; }
+.stats-headline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 1rem 0 20px; }
+.stat { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; background: var(--forest); color: var(--cream); border-radius: var(--r); box-shadow: 3px 3px 0 var(--copper); }
+.stat-n { font-size: 1.9rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.stat-l { font-size: .8rem; opacity: .85; }
+.stats-table { width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums; }
+.stats-table th, .stats-table td { padding: 7px 8px; border-bottom: 1px solid rgba(34, 55, 43, .12); text-align: right; white-space: nowrap; }
+.stats-table th[scope=row], .stats-table thead th:first-child { text-align: left; font-weight: 500; white-space: normal; }
+.stats-table thead th { white-space: normal; vertical-align: bottom; }
+.stats-table thead th { font-size: .78rem; font-weight: 600; color: var(--sage); }
+.stats-table tbody tr:last-child th, .stats-table tbody tr:last-child td { border-bottom: 0; }
+.stats-scroll { overflow-x: auto; margin: 0 -6px; }
+@media (max-width: 480px) { .stat-n { font-size: 1.5rem; } .stats-headline { gap: 8px; } .stat { padding: 12px; } }
+.stats-weekly th[scope=row] { white-space: nowrap; }

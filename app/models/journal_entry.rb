@@ -2,6 +2,8 @@
 class JournalEntry < ApplicationRecord
   belongs_to :user
 
+  after_create_commit { UsageCount.bump!("journal_entry") }
+
   normalizes :body, with: ->(b) { b.strip }
 
   validates :entry_date, presence: true

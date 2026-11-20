@@ -1,0 +1,67 @@
+<% content_for :title, "Stats · Tawaf Duas" %>
+<% content_for :head do %><meta name="robots" content="noindex, nofollow"><% end %>
+
+<section class="stats">
+  <h1>Stats</h1>
+  <p class="muted small">Totals only. No names, emails or dua text are counted or shown. Days are counted in <%= Time.zone.name %> time.</p>
+
+  <%
+    made = @all_time["dua_made"]
+    received = @all_time["dua_received"]
+    rate = received.positive? ? (made * 100.0 / received).round : nil
+  %>
+  <div class="stats-headline">
+    <div class="stat"><span class="stat-n"><%= number_with_delimiter(@all_time["list_created"]) %></span><span class="stat-l">Lists created</span></div>
+    <div class="stat"><span class="stat-n"><%= number_with_delimiter(received) %></span><span class="stat-l">Duas received</span></div>
+    <div class="stat"><span class="stat-n"><%= number_with_delimiter(made) %></span><span class="stat-l">Duas made<%= " (#{rate}%)" if rate %></span></div>
+  </div>
+
+  <div class="card">
+    <h2>All time and this week</h2>
+    <div class="stats-scroll">
+    <table class="stats-table">
+      <thead><tr><th></th><th>All time</th><th>Last 7 days</th><th>Week before</th></tr></thead>
+      <tbody>
+        <% UsageCount::EVENTS.each do |event, label| %>
+          <tr>
+            <th scope="row"><%= label %></th>
+            <td><%= number_with_delimiter(@all_time[event]) %></td>
+            <td><%= number_with_delimiter(@last_7[event]) %></td>
+            <td class="muted"><%= number_with_delimiter(@prior_7[event]) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Right now</h2>
+    <table class="stats-table">
+      <tbody>
+        <% @now.each do |label, n| %>
+          <tr><th scope="row"><%= label %></th><td><%= number_with_delimiter(n) %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Week by week</h2>
+    <div class="stats-scroll">
+      <table class="stats-table stats-weekly">
+        <thead>
+          <tr><th>Week of</th><% StatsController::WEEKLY_EVENTS.each do |e| %><th><%= UsageCount::EVENTS[e] %></th><% end %></tr>
+        </thead>
+        <tbody>
+          <% @weeks.each do |week| %>
+            <tr>
+              <th scope="row"><%= week.strftime("%b %-d") %></th>
+              <% StatsController::WEEKLY_EVENTS.each do |e| %><td><%= @weekly[week][e] %></td><% end %>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

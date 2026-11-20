@@ -6,6 +6,8 @@ class User < ApplicationRecord
   has_many :list_memberships, dependent: :destroy
   has_many :shared_dua_lists, through: :list_memberships, source: :dua_list
 
+  after_create_commit { UsageCount.bump!("account_created") }
+
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   normalizes :phone, with: ->(p) { p.gsub(/[^\d+]/, "").presence }
 

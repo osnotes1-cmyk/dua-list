@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_19_193757) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_20_011343) do
   create_table "dua_lists", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "title", null: false
@@ -84,6 +84,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_19_193757) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_sessions_on_user_id"
+  end
+
+  create_table "usage_counts", force: :cascade do |t|
+    t.date "day", null: false
+    t.string "event", null: false
+    t.integer "count", default: 0, null: false
+    t.index ["day", "event"], name: "index_usage_counts_on_day_and_event", unique: true
   end
 
   create_table "users", force: :cascade do |t|

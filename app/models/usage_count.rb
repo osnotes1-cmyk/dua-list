@@ -8,6 +8,7 @@ class UsageCount < ApplicationRecord
     "dua_received_anonymous" => "Sent anonymously",
     "dua_asked_to_be_told"   => "Asked to be told when made",
     "dua_made"               => "Duas made",
+    "name_added"             => "Names added by pilgrims",
     "note_received"          => "Notes received",
     "journal_entry"          => "Journal entries",
     "find_search"            => "Find-a-list searches"

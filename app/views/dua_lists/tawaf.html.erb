@@ -17,7 +17,7 @@
       <div class="tawaf-card" data-tawaf-target="card" data-id="<%= req.id %>"
            data-url="<%= complete_dua_list_dua_request_path(@dua_list, req) %>">
         <div class="tawaf-name"><%= render "shared/star" %>For <%= req.display_name %></div>
-        <div class="tawaf-text" dir="auto"><%= req.body %></div>
+        <div class="tawaf-text <%= "tawaf-text-general" if req.body.blank? %>" dir="auto"><%= req.display_body %></div>
       </div>
     <% end %>
 

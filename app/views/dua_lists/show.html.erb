@@ -70,6 +70,19 @@
   </div>
 </div>
 
+<% unless @dua_list.duas_purged? %>
+  <details class="card add-names" <%= "open" if flash[:alert].to_s.start_with?("Couldn't add") %>>
+    <summary><%= render "shared/star" %> Add people who asked you in person</summary>
+    <p class="small">For everyone who just said "pray for me." Put one person per line. Add what it's for after a colon if you know it.</p>
+    <%= form_with url: dua_list_dua_requests_path(@dua_list) do |f| %>
+      <%= f.label :names, "Names", class: "visually-hidden" %>
+      <%= f.text_area :names, rows: 5, required: true, placeholder: "Khala: her health\nAhmed\nSara: her exams", "aria-describedby": "add-names-hint" %>
+      <p id="add-names-hint" class="small muted">They go into your list with everyone else's duas, show in tawaf mode, and are deleted after your trip like all duas.</p>
+      <%= f.submit "Add to my list", class: "btn btn-small" %>
+    <% end %>
+  </details>
+<% end %>
+
 <nav class="tabs">
   <% { "pending" => "To make", "completed" => "Made", "hidden" => "Hidden" }.each do |key, label| %>
     <%= link_to dua_list_path(@dua_list, filter: key), class: ("active" if @filter == key) do %>
@@ -116,10 +129,10 @@
   <% @requests.each do |req| %>
     <div class="card dua <%= req.status %>" id="<%= dom_id(req) %>">
       <div class="dua-meta">
-        <strong><%= req.display_name %></strong>
+        <strong><%= req.display_name %><% if req.added_by_pilgrim? %> <span class="pill pill-added">Asked in person</span><% end %></strong>
         <span><%= time_ago_in_words(req.created_at) %> ago</span>
       </div>
-      <div class="dua-body" dir="auto"><%= req.body %></div>
+      <div class="dua-body <%= "dua-body-general" if req.body.blank? %>" dir="auto"><%= req.display_body %></div>
       <div class="spread">
         <div class="button-row">
           <% case req.status %>

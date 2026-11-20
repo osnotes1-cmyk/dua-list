@@ -368,3 +368,13 @@ body.tawaf-body main { padding: 0; }
 .support-list { padding: 10px 0; border-top: 1px solid rgba(34, 55, 43, .12); }
 .support-list-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Names the pilgrim adds themselves */
+.add-names summary { cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px; list-style: none; }
+.add-names summary::-webkit-details-marker { display: none; }
+.add-names summary::after { content: "Add"; margin-left: auto; font-size: .85rem; font-weight: 500; color: var(--copper-text); text-decoration: underline; text-underline-offset: 3px; }
+.add-names[open] summary::after { content: "Close"; }
+.add-names[open] summary { margin-bottom: 6px; }
+.add-names textarea { width: 100%; }
+.pill-added { font-size: .7rem; padding: 1px 8px; vertical-align: 2px; background: var(--cream); }
+.dua-body-general, .tawaf-text-general { font-style: italic; opacity: .8; }

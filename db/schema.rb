@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_20_011343) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_20_012151) do
   create_table "dua_lists", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "title", null: false
@@ -42,6 +42,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_20_011343) do
     t.datetime "updated_at", null: false
     t.integer "completed_by_id"
     t.string "submitter_phone"
+    t.boolean "added_by_pilgrim", default: false, null: false
     t.index ["completed_by_id"], name: "index_dua_requests_on_completed_by_id"
     t.index ["dua_list_id", "status"], name: "index_dua_requests_on_dua_list_id_and_status"
     t.index ["dua_list_id"], name: "index_dua_requests_on_dua_list_id"

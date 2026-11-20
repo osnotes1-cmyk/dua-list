@@ -26,7 +26,7 @@ Rails.application.routes.draw do
     end
     resources :notes, only: %i[destroy]
     resources :list_memberships, only: %i[create destroy], path: "co-pilgrims"
-    resources :dua_requests, only: %i[destroy], path: "duas" do
+    resources :dua_requests, only: %i[create destroy], path: "duas" do
       member do
         patch :complete
         patch :undo

@@ -2,7 +2,7 @@
 <% content_for :head do %><meta name="robots" content="noindex, nofollow"><% end %>
 
 <section class="stats">
-  <h1>Stats</h1>
+  <div class="stats-top"><h1>Stats</h1><%= link_to "Support lookup", support_path, class: "btn btn-small btn-light" %></div>
   <p class="muted small">Totals only. No names, emails or dua text are counted or shown. Days are counted in <%= Time.zone.name %> time.</p>
 
   <%

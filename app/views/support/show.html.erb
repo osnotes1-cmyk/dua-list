@@ -1,0 +1,71 @@
+<% content_for :title, "Support lookup · Tawaf Duas" %>
+<% content_for :head do %><meta name="robots" content="noindex, nofollow"><% end %>
+
+<section class="support">
+  <div class="stats-top"><h1>Support lookup</h1><%= link_to "Stats", stats_path, class: "btn btn-small btn-light" %></div>
+  <p class="muted small">Find an account by its exact email or phone number. You'll see list dates and counts, never what anyone wrote.</p>
+
+  <div class="card">
+    <%= form_with url: support_path, method: :get, class: "support-search" do |f| %>
+      <%= f.label :q, "Email or phone number", class: "visually-hidden" %>
+      <%= f.search_field :q, value: @query, placeholder: "name@example.com or 312 555 0100", autocomplete: "off", autofocus: @query.blank?, required: true %>
+      <%= f.submit "Look up", class: "btn" %>
+    <% end %>
+  </div>
+
+  <% if @query.present? %>
+    <% if @users.empty? %>
+      <div class="card flat">
+        <h2>No account found</h2>
+        <p class="mb-0">Nothing matches <strong><%= @query %></strong>. Ask whether they might have used another email, a work or school address, or a different phone number. Phone lookups match the last 10 digits.</p>
+      </div>
+    <% end %>
+
+    <% @users.each do |user| %>
+      <div class="card">
+        <h2 class="support-name"><%= user.name %></h2>
+        <dl class="support-facts">
+          <dt>Email</dt><dd><%= user.email_address %></dd>
+          <dt>Phone</dt><dd><%= user.phone.presence || "None" %></dd>
+          <dt>Account made</dt><dd><%= user.created_at.to_date.strftime("%b %-d, %Y") %></dd>
+          <dt>Journal entries</dt><dd><%= user.journal_entries.count %></dd>
+        </dl>
+
+        <%= button_to "Send password reset link", support_send_reset_path,
+              params: { user_id: user.id, q: @query }, class: "btn btn-copper",
+              form: { data: { turbo_confirm: "Email a password reset link to #{masked_email(user.email_address)}?" } } %>
+        <p class="small muted">Goes to the account's own email. You never see or set their password.</p>
+
+        <h3>Their lists</h3>
+        <% if user.dua_lists.empty? %>
+          <p class="muted">No lists yet.</p>
+        <% end %>
+        <% user.dua_lists.sort_by { |l| l.trip_date || Date.new(9999) }.each do |list| %>
+          <div class="support-list">
+            <div class="support-list-head">
+              <strong><%= list.title %></strong>
+              <span class="guide-tag"><%= list.trip_label %></span>
+            </div>
+            <p class="small mb-0"><%= trip_dates(list) %> · <%= list_status(list) %></p>
+            <p class="small muted mb-0">
+              <%= pluralize(list.dua_requests.count, "dua") %>
+              (<%= list.dua_requests.pending.count %> waiting, <%= list.dua_requests.completed.count %> made) ·
+              <%= pluralize(list.notes.count, "note") %> ·
+              <%= list.findable? ? "Findable by email/phone" : "Not findable" %>
+            </p>
+          </div>
+        <% end %>
+
+        <% if user.shared_dua_lists.any? %>
+          <h3>Lists they were added to</h3>
+          <% user.shared_dua_lists.each do |list| %>
+            <div class="support-list">
+              <strong><%= list.title %></strong>
+              <p class="small muted mb-0"><%= trip_dates(list) %> · <%= list_status(list) %> · made by <%= list.user.name %></p>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+  <% end %>
+</section>

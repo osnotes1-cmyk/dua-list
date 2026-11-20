@@ -355,3 +355,16 @@ body.tawaf-body main { padding: 0; }
 .stats-scroll { overflow-x: auto; margin: 0 -6px; }
 @media (max-width: 480px) { .stat-n { font-size: 1.5rem; } .stats-headline { gap: 8px; } .stat { padding: 12px; } }
 .stats-weekly th[scope=row] { white-space: nowrap; }
+
+/* Owner support lookup */
+.stats-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.stats-top h1 { margin: 0; }
+.support-search { display: flex; gap: 10px; }
+.support-search input { flex: 1; min-width: 0; }
+.support-name { margin-top: 0; }
+.support-facts { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0 0 16px; font-size: .93rem; }
+.support-facts dt { color: var(--sage); }
+.support-facts dd { margin: 0; overflow-wrap: anywhere; }
+.support-list { padding: 10px 0; border-top: 1px solid rgba(34, 55, 43, .12); }
+.support-list-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

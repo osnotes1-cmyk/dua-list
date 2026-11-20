@@ -7,6 +7,8 @@ Rails.application.routes.draw do
   get "about" => "pages#about", as: :about
   get "guide" => "pages#guide", as: :guide
   get "stats" => "stats#show", as: :stats
+  get "support" => "support#show", as: :support
+  post "support/send_reset" => "support#send_reset", as: :support_send_reset
   # Shareable home page address (always shows the landing page, even when signed in)
   get "welcome" => "pages#home", as: :welcome
   get "terms" => "pages#terms", as: :terms

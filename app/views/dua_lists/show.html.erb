@@ -36,6 +36,13 @@
     <% end %>
   </div>
   <div class="progress"><span style="width: <%= @progress[:percent] %>%"></span></div>
+  <p class="small muted mb-0 mt-tiny">
+    <% if @counts.fetch("pending", 0) > 0 %>
+      Tawaf mode shows your duas one at a time, with a round counter for tawaf and sa'i.
+    <% else %>
+      Need to count rounds? <%= link_to "Open the round counter", counter_path %>.
+    <% end %>
+  </p>
 </div>
 
 <details class="card flat offline-tip" <%= "open" if @progress[:done].zero? %>>

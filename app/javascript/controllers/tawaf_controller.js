@@ -61,7 +61,7 @@ export default class extends Controller {
     const finished = this.order.length === 0
     this.doneTarget.classList.toggle("show", finished)
     this.actionsTarget.hidden = finished
-    this.counterTarget.textContent = finished ? "All done" : `${this.completed + 1} of ${this.totalValue}`
+    this.counterTarget.textContent = finished ? "Duas done" : `Dua ${this.completed + 1} of ${this.totalValue}`
     const pct = this.totalValue ? Math.round((this.completed / this.totalValue) * 100) : 100
     this.barTarget.style.width = `${pct}%`
   }

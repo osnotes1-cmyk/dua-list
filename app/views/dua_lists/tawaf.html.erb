@@ -2,24 +2,19 @@
 <% content_for :body_class, "tawaf-body" %>
 <% content_for :no_container, true %>
 
-<div class="tawaf" data-controller="tawaf"
+<div class="tawaf" data-controller="tawaf rounds"
      data-tawaf-list-value="<%= @dua_list.slug %>"
-     data-tawaf-total-value="<%= @requests.size %>">
+     data-tawaf-total-value="<%= @requests.size %>"
+     data-rounds-kind-value="tawaf" data-rounds-keep-awake-value="true" data-rounds-hideable-value="true">
   <div class="tawaf-top">
     <%= link_to "✕ Exit", dua_list_path(@dua_list) %>
-    <span data-tawaf-target="counter"></span>
+    <span class="tawaf-counts">
+      <span data-tawaf-target="counter"></span>
+      <span class="rounds-badge" data-rounds-target="badge" aria-hidden="true"></span>
+    </span>
     <button type="button" class="textsize" data-action="tawaf#toggleSize" aria-label="Change text size">Aa</button>
   </div>
   <div class="progress"><span data-tawaf-target="bar" style="width:0%"></span></div>
-
-  <div class="rounds-strip" data-controller="rounds" data-rounds-kind-value="tawaf">
-    <button type="button" class="rounds-btn" data-rounds-target="minus" data-action="rounds#subtract" aria-label="Take one round off">−</button>
-    <div class="rounds-mid">
-      <span class="rounds-label" data-rounds-target="label" aria-live="polite">Round 1 of 7</span>
-      <span class="counter-dots counter-dots-small" data-rounds-target="dots" role="img"></span>
-    </div>
-    <button type="button" class="rounds-btn rounds-plus" data-rounds-target="plus" data-action="rounds#add">+ Round</button>
-  </div>
 
   <div class="tawaf-stage">
     <% @requests.each do |req| %>
@@ -44,6 +39,54 @@
       <button type="button" class="btn btn-done" data-action="tawaf#done">✓ Made this dua</button>
     </div>
   </div>
+
+  <section class="rounds-panel" aria-label="Round counter">
+    <div class="rounds-head">
+      <div class="counter-kinds counter-kinds-small" role="group" aria-label="What are you counting?">
+        <button type="button" data-rounds-target="kindButton" data-kind="tawaf" data-action="rounds#switchKind">Tawaf</button>
+        <button type="button" data-rounds-target="kindButton" data-kind="sai" data-action="rounds#switchKind">Sa'i</button>
+      </div>
+      <span class="rounds-label" data-rounds-target="label" aria-live="polite"></span>
+      <button type="button" class="rounds-link" data-action="rounds#toggleHidden">Hide</button>
+    </div>
+
+    <div class="rounds-counting">
+      <button type="button" class="rounds-bar" data-rounds-target="plus" data-action="rounds#add">
+        <span class="rounds-bar-text"><span aria-hidden="true">↻</span> <span data-rounds-target="plusText">Finished round 1</span></span>
+        <span class="counter-dots counter-dots-small" data-rounds-target="dots" role="img"></span>
+      </button>
+      <div class="rounds-sub">
+        <details class="rounds-hint" data-show-for="tawaf">
+          <summary>Last stretch: <em>Rabbanā ātinā…</em></summary>
+          <p class="rounds-hint-ar" lang="ar" dir="rtl">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
+          <p class="rounds-hint-tr">Rabbanā ātinā fi-d-dunyā ḥasanatan wa fi-l-ākhirati ḥasanatan wa qinā ʿadhāba-n-nār.</p>
+          <p class="rounds-hint-en">Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.</p>
+        </details>
+        <span class="rounds-hint-text" data-show-for="sai">On Safa and Marwah: Allāhu akbar ×3, then dua. <%= link_to "Full dhikr", guide_path(anchor: "sai") %></span>
+        <button type="button" class="rounds-link" data-rounds-target="minus" data-action="rounds#subtract">Undo last tap</button>
+      </div>
+    </div>
+
+    <div class="rounds-finished">
+      <p data-show-for="tawaf"><strong>Tawaf complete.</strong> Pray two rak'ahs at Maqam Ibrahim and drink Zamzam, then start sa'i.</p>
+      <p data-show-for="sai"><strong>Sa'i complete.</strong> For Umrah, shorten or shave your hair to leave ihram.</p>
+      <div class="rounds-finished-actions">
+        <button type="button" class="rounds-chip rounds-chip-main" data-show-for="tawaf" data-action="rounds#startSai">Start sa'i</button>
+        <button type="button" class="rounds-chip" data-rounds-target="minus" data-action="rounds#subtract">Undo last tap</button>
+        <button type="button" class="rounds-chip" data-rounds-target="reset" data-action="rounds#reset">Start over</button>
+      </div>
+    </div>
+  </section>
+  <button type="button" class="rounds-show" data-action="rounds#toggleHidden">Show round counter</button>
+
   <div class="sync-status" data-tawaf-target="status">Works without signal. Marked duas sync when you're back online.</div>
   <div class="tawaf-guide-link"><%= link_to "Duas for tawaf & sa'i", guide_path(anchor: "tawaf") %> · <%= link_to "Full-screen counter", counter_path %></div>
+
+  <div class="round-flash" data-rounds-target="flash" data-action="click->rounds#hideFlash" aria-hidden="true">
+    <div class="round-flash-card">
+      <%= render "shared/star" %>
+      <p class="round-flash-title" data-rounds-target="flashTitle"></p>
+      <p class="round-flash-detail" data-rounds-target="flashDetail"></p>
+    </div>
+  </div>
 </div>

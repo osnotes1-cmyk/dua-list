@@ -62,6 +62,7 @@
 
   <div class="card guide-section" id="tawaf">
     <h2>Tawaf</h2>
+    <p class="guide-counter-link"><%= link_to "Count your 7 rounds with the round counter", counter_path %></p>
     <%= render "pages/guide_dua",
           label: "At the Black Stone",
           when_said: "At the start of each of the seven rounds. Touch or kiss it if you can reach it easily; otherwise raise your right hand toward it.",
@@ -126,6 +127,7 @@
           translit: "Lā ilāha illa-llāhu waḥdahu lā sharīka lah, lahu-l-mulku wa lahu-l-ḥamdu wa huwa ʿalā kulli shay'in qadīr. Lā ilāha illa-llāhu waḥdah, anjaza waʿdah, wa naṣara ʿabdah, wa hazama-l-aḥzāba waḥdah.",
           english: "There is no god but Allah alone, with no partner. His is the dominion and His is the praise, and He has power over all things. There is no god but Allah alone. He kept His promise, gave victory to His servant, and defeated the allied forces alone.",
           source: "Sahih Muslim 1218" %>
+    <p class="guide-counter-link"><%= link_to "Count your 7 laps with the round counter", counter_path %></p>
     <div class="guide-open">
       <%= render "shared/star" %>
       <p><strong>Walking between them</strong> there is no set dua. Keep making your own duas and the duas on your list.</p>

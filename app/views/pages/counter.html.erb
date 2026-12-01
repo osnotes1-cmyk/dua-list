@@ -1,0 +1,37 @@
+<% content_for :title, "Round counter · Tawaf Duas" %>
+<% content_for :og_title, "Tawaf and sa'i round counter" %>
+<% content_for :og_description, "Tap once each time you pass the Black Stone, or reach Safa or Marwah. Works without signal." %>
+<% content_for :body_class, "tawaf-body" %>
+<% content_for :no_container, true %>
+
+<div class="counter" data-controller="rounds" data-rounds-kind-value="tawaf" data-rounds-keep-awake-value="true">
+  <div class="tawaf-top">
+    <%= link_to "✕ Close", (authenticated? ? dua_lists_path : root_path) %>
+    <div class="counter-kinds" role="group" aria-label="What are you counting?">
+      <button type="button" data-rounds-target="kindButton" data-kind="tawaf" data-action="rounds#switchKind">Tawaf</button>
+      <button type="button" data-rounds-target="kindButton" data-kind="sai" data-action="rounds#switchKind">Sa'i</button>
+    </div>
+    <span class="counter-spacer"></span>
+  </div>
+
+  <div class="counter-stage">
+    <p class="counter-label" data-rounds-target="label" aria-live="polite">Round 1 of 7</p>
+    <button type="button" class="counter-tap" data-rounds-target="plus" data-action="rounds#add">
+      <span class="counter-n" data-rounds-target="count">1</span>
+      <span class="counter-detail" data-rounds-target="detail">Start at the Black Stone</span>
+    </button>
+    <div class="counter-dots" data-rounds-target="dots" role="img"></div>
+    <p class="counter-hint">Tap the circle when you finish each one.</p>
+
+    <div class="counter-next" data-rounds-target="next" hidden>
+      <p data-for="tawaf">Next, pray two rak'ahs behind Maqam Ibrahim, then drink Zamzam. <%= link_to "Duas for after tawaf", guide_path(anchor: "after-tawaf") %></p>
+      <p data-for="sai">For Umrah, next shorten or shave your hair to leave ihram. <%= link_to "Duas for heading home", guide_path(anchor: "home") %></p>
+    </div>
+  </div>
+
+  <div class="counter-actions">
+    <button type="button" class="btn btn-skip" data-rounds-target="minus" data-action="rounds#subtract" aria-label="Take one off">− One</button>
+    <button type="button" class="btn btn-skip" data-rounds-target="reset" data-action="rounds#reset">Start over</button>
+  </div>
+  <p class="sync-status">Not sure of your count? Go with the lower number. Works without signal, and keeps your count if the screen locks.</p>
+</div>

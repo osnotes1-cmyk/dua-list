@@ -6,6 +6,7 @@ Rails.application.routes.draw do
   get "find" => "finds#show", as: :find
   get "about" => "pages#about", as: :about
   get "guide" => "pages#guide", as: :guide
+  get "counter" => "pages#counter", as: :counter
   get "stats" => "stats#show", as: :stats
   get "support" => "support#show", as: :support
   post "support/send_reset" => "support#send_reset", as: :support_send_reset

@@ -369,6 +369,6 @@ class PilgrimFlowTest < ActionDispatch::IntegrationTest
 
   test "the service worker keeps the guide available offline" do
     get pwa_service_worker_path(format: :js)
-    assert_includes response.body, 'c.add("/guide")'
+    assert_includes response.body, 'c.addAll(["/guide", "/counter"])'
   end
 end

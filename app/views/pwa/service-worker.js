@@ -6,7 +6,7 @@ const CACHE = "dua-list-v1"
 self.addEventListener("install", (event) => {
   self.skipWaiting()
   // Save the duas guide up front so it opens in the Haram without signal
-  event.waitUntil(caches.open(CACHE).then(c => c.add("/guide")).catch(() => {}))
+  event.waitUntil(caches.open(CACHE).then(c => c.addAll(["/guide", "/counter"])).catch(() => {}))
 })
 
 self.addEventListener("activate", (event) => {
@@ -35,7 +35,7 @@ self.addEventListener("fetch", (event) => {
   }
 
   // Only cache the pilgrim pages that matter offline: lists, tawaf mode, the duas guide
-  if (req.mode === "navigate" && (url.pathname.startsWith("/lists") || url.pathname === "/guide")) {
+  if (req.mode === "navigate" && (url.pathname.startsWith("/lists") || url.pathname === "/guide" || url.pathname === "/counter")) {
     event.respondWith(
       fetch(req).then(res => {
         if (res.ok) {

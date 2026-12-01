@@ -7,6 +7,7 @@ class PagesController < ApplicationController
 
   def about; end
   def guide; end
+  def counter; end
   def terms; end
   def privacy; end
 end

@@ -12,6 +12,15 @@
   </div>
   <div class="progress"><span data-tawaf-target="bar" style="width:0%"></span></div>
 
+  <div class="rounds-strip" data-controller="rounds" data-rounds-kind-value="tawaf">
+    <button type="button" class="rounds-btn" data-rounds-target="minus" data-action="rounds#subtract" aria-label="Take one round off">−</button>
+    <div class="rounds-mid">
+      <span class="rounds-label" data-rounds-target="label" aria-live="polite">Round 1 of 7</span>
+      <span class="counter-dots counter-dots-small" data-rounds-target="dots" role="img"></span>
+    </div>
+    <button type="button" class="rounds-btn rounds-plus" data-rounds-target="plus" data-action="rounds#add">+ Round</button>
+  </div>
+
   <div class="tawaf-stage">
     <% @requests.each do |req| %>
       <div class="tawaf-card" data-tawaf-target="card" data-id="<%= req.id %>"
@@ -36,5 +45,5 @@
     </div>
   </div>
   <div class="sync-status" data-tawaf-target="status">Works without signal. Marked duas sync when you're back online.</div>
-  <div class="tawaf-guide-link"><%= link_to "Duas for tawaf & sa'i", guide_path(anchor: "tawaf") %></div>
+  <div class="tawaf-guide-link"><%= link_to "Duas for tawaf & sa'i", guide_path(anchor: "tawaf") %> · <%= link_to "Full-screen counter", counter_path %></div>
 </div>

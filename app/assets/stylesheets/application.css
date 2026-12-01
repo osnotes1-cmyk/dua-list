@@ -471,3 +471,15 @@ body.tawaf-body main { padding: 0; }
 .round-flash-detail { margin: 0; font-size: 1rem; font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .round-flash, .round-flash-card { transition: none; } }
 .mt-tiny { margin-top: 8px; }
+
+/* Nusuk checklist on the list page */
+.nusuk summary { cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 8px; list-style: none; }
+.nusuk summary::-webkit-details-marker { display: none; }
+.nusuk-progress { margin-left: auto; font-size: .8rem; font-weight: 600; color: var(--copper-text); }
+.nusuk[open] summary { margin-bottom: 6px; }
+.nusuk-list { list-style: none; padding: 0; margin: 0 0 12px; }
+.nusuk-list li + li { border-top: 1px solid rgba(34, 55, 43, .1); }
+.nusuk-list label { font-weight: 400; display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; cursor: pointer; }
+.nusuk-list input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--forest); }
+.nusuk-list input:checked + span strong { text-decoration: line-through; opacity: .6; }
+.nusuk-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }

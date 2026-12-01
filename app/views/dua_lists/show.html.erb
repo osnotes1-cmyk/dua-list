@@ -45,6 +45,10 @@
   </p>
 </div>
 
+<% if owner && !@dua_list.trip_over? %>
+  <%= render "dua_lists/nusuk", list: @dua_list %>
+<% end %>
+
 <details class="card flat offline-tip" <%= "open" if @progress[:done].zero? %>>
   <summary><%= render "shared/star" %> Tawaf mode works without signal</summary>
   <p class="small">Signal inside the Haram is often weak, so tawaf mode keeps working offline. Duas you mark as made are saved on your phone and sync, and people get their emails, once you're back online.</p>

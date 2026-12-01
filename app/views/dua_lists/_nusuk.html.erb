@@ -1,0 +1,18 @@
+<details class="card flat nusuk" data-controller="checklist" data-checklist-key-value="nusuk:<%= list.slug %>" open>
+  <summary><%= render "shared/star" %> Before you go: Nusuk <span class="nusuk-progress" data-checklist-target="progress"></span></summary>
+  <p class="small">Permits are booked in Nusuk, the official Hajj and Umrah app. Tick these off as you go.</p>
+  <ul class="nusuk-list">
+    <% nusuk_checklist(list).each do |key, title, detail| %>
+      <li>
+        <label>
+          <input type="checkbox" data-checklist-target="item" data-key="<%= key %>" data-action="checklist#toggle">
+          <span><strong><%= title %></strong><br><span class="small muted"><%= detail %></span></span>
+        </label>
+      </li>
+    <% end %>
+  </ul>
+  <div class="nusuk-foot">
+    <%= link_to_nusuk "Open Nusuk", class: "btn btn-small" %>
+    <span class="small muted">Rules change, so check Nusuk for the latest. Tawaf Duas isn't affiliated with Nusuk.</span>
+  </div>
+</details>

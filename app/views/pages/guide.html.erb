@@ -23,6 +23,10 @@
   <div class="guide-sections">
   <div class="card guide-section" id="ihram">
     <h2>Entering ihram</h2>
+    <div class="guide-open">
+      <%= render "shared/star" %>
+      <p><strong>Permits first.</strong> Your Umrah permit and Rawdah visit are booked in Nusuk, the official Hajj and Umrah app. Set it up before you fly. <%= link_to_nusuk "Open Nusuk" %></p>
+    </div>
     <%= render "pages/guide_dua",
           label: "Intention for Umrah",
           when_said: "Said once, as you enter ihram at the miqat.",
@@ -171,7 +175,7 @@
           source: "Sahih Muslim 713" %>
     <div class="guide-open">
       <%= render "shared/star" %>
-      <p><strong>In the Rawdah.</strong> "What is between my house and my pulpit is a garden from the gardens of Paradise." There is no set dua here. Pray two rak'ahs if you can, and make your own duas and the duas on your list. Visits usually need a time slot booked ahead in the Nusuk app. <span class="guide-source">Sahih al-Bukhari 1196</span></p>
+      <p><strong>In the Rawdah.</strong> "What is between my house and my pulpit is a garden from the gardens of Paradise." There is no set dua here. Pray two rak'ahs if you can, and make your own duas and the duas on your list. You'll need a Rawdah visit booked ahead in <%= link_to_nusuk "the Nusuk app" %>. <span class="guide-source">Sahih al-Bukhari 1196</span></p>
     </div>
     <%= render "pages/guide_dua",
           label: "Greeting the Prophet ﷺ and his two companions",
